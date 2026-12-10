@@ -1,0 +1,6 @@
+# Dependances du service HTTP optionnel (vericlaim/service).
+# Le coeur (vericlaim/ hors service/) reste sur la bibliotheque standard + Pillow/pypdf.
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+httpx>=0.27          # tests du service (TestClient)

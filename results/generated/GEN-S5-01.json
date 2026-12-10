@@ -1,0 +1,228 @@
+{
+  "claim_id": "GEN-S5-01",
+  "decision": {
+    "claim_id": "GEN-S5-01",
+    "decision": "not_covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "ev-form-incident-type",
+      "ev-policy-terms",
+      "C-02"
+    ],
+    "confidence": 0.92,
+    "needs_human_review": false,
+    "explanation": "Le sinistre declare est de type mechanical_failure. La clause C-02 exclut la defaillance mecanique sans collision assuree de la garantie collision.",
+    "flags": [
+      "missing_damage_image"
+    ],
+    "rejected_citations": []
+  },
+  "evidence_store": {
+    "claim_id": "GEN-S5-01",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "Le sinistre est declare le 2026-06-15.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-06-15",
+          "declared_at": "2026-06-16T09:30:00Z",
+          "reported_by": "policyholder"
+        },
+        "source_ref": "claim.json#/incident/date"
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "claim": "Le sinistre declare est de type mechanical_failure.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "mechanical_failure",
+          "type_inferred": false,
+          "description": "Engine failure without a collision."
+        },
+        "source_ref": "claim.json#/incident/type"
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "Le montant declare par l'assure est de 4550 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 4550.0
+        },
+        "source_ref": "claim.json#/estimated_amount_eur"
+      },
+      {
+        "evidence_id": "ev-policy-terms",
+        "source_type": "contract",
+        "claim": "La police POL-GEN-001 couvre third_party_liability du 2026-01-01 au 2026-12-31, franchise 300 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-GEN-001",
+          "coverage": [
+            "third_party_liability"
+          ],
+          "deductible_eur": 300.0,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "product": ""
+        },
+        "source_ref": "policies.json#POL-GEN-001"
+      },
+      {
+        "evidence_id": "ev-doc-1-amount",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt indique un montant de 4550 EUR.",
+        "confidence": 0.99,
+        "attributes": {
+          "amount_eur": 4550.0,
+          "line": "Montant total TTC: 4550 EUR"
+        },
+        "source_ref": "estimate.txt#Montant total TTC: 4550 EUR"
+      },
+      {
+        "evidence_id": "ev-doc-1-date",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt est date du 2026-06-16.",
+        "confidence": 0.97,
+        "attributes": {
+          "document_date": "2026-06-16"
+        },
+        "source_ref": "estimate.txt#2026-06-16"
+      },
+      {
+        "evidence_id": "ev-doc-1-reference",
+        "source_type": "pdf",
+        "claim": "Le devis porte la reference DEV-S5-01.",
+        "confidence": 0.95,
+        "attributes": {
+          "reference": "DEV-S5-01"
+        },
+        "source_ref": "estimate.txt#Reference"
+      },
+      {
+        "evidence_id": "ev-doc-1-zone",
+        "source_type": "pdf",
+        "claim": "Le devis concerne la zone: aile avant gauche et portiere avant gauche.",
+        "confidence": 0.93,
+        "attributes": {
+          "zone": "aile avant gauche et portiere avant gauche"
+        },
+        "source_ref": "estimate.txt#Zone"
+      },
+      {
+        "evidence_id": "ev-clause-c-02",
+        "source_type": "contract",
+        "claim": "C-02 - Mechanical failure: Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "bm25_rank": 1,
+          "bm25_score": 13.915,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-02"
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [],
+      "level": "low",
+      "assessed": false,
+      "details": [
+        {
+          "code": "out_of_scope",
+          "label": "score non calcule: type de sinistre mechanical_failure hors des garanties du contrat",
+          "evidence_ids": []
+        }
+      ]
+    },
+    "consistency": {
+      "status": "ambiguous",
+      "issues": [
+        "Aucune image montrant un dommage exploitable."
+      ],
+      "details": [
+        {
+          "code": "missing_damage_image",
+          "severity": "blocking",
+          "label": "Aucune image montrant un dommage exploitable.",
+          "evidence_ids": [
+            "ev-form-incident-type"
+          ]
+        }
+      ]
+    }
+  },
+  "letter": "VeriClaim Mutual - Service indemnisation (prototype, donnees synthetiques)\n\nDossier: GEN-S5-01\nPolice: POL-GEN-001\nSinistre declare le: 2026-06-15 (mechanical_failure)\n\nObjet: refus de prise en charge\n\nMadame, Monsieur,\n\nApres examen, votre declaration ne peut pas etre prise en charge au titre de votre contrat POL-GEN-001.\nMotif: Le sinistre declare est de type mechanical_failure. La clause C-02 exclut la defaillance mecanique sans collision assuree de la garantie collision.\nClause(s) appliquee(s): C-02.\n\nVous pouvez contester cette decision aupres du service reclamations.\n\nPieces et references utilisees:\n- ev-form-incident-type: Le sinistre declare est de type mechanical_failure.\n- ev-policy-terms: La police POL-GEN-001 couvre third_party_liability du 2026-01-01 au 2026-12-31, franchise 300 EUR.\n- C-02 (clause du contrat)\n\nCe courrier est produit par un prototype de recherche. Les donnees du dossier sont synthetiques et aucune decision reelle d'assurance n'est prise.\n\nService indemnisation VeriClaim",
+  "steps": [
+    {
+      "name": "form",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "document",
+      "status": "ok",
+      "duration_ms": 0.06,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "image",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "detail": "",
+      "warnings": [
+        "aucune image de dommage fournie"
+      ]
+    },
+    {
+      "name": "consistency",
+      "status": "ok",
+      "duration_ms": 0.05,
+      "detail": "statut ambiguous, 1 ecart(s)",
+      "warnings": []
+    },
+    {
+      "name": "contract",
+      "status": "ok",
+      "duration_ms": 0.17,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "fraud",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "score 0.00 (low)",
+      "warnings": []
+    },
+    {
+      "name": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "detail": "not_covered / automatic",
+      "warnings": []
+    },
+    {
+      "name": "letter",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "1015 caracteres",
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "schema_errors": [],
+  "duration_ms": 0.34
+}

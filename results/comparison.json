@@ -1,0 +1,4549 @@
+{
+  "sets": {
+    "officiels": {
+      "cases": 4,
+      "full_decision_accuracy": 1.0,
+      "naive_decision_accuracy": 0.5,
+      "full_automatic_rate": 0.5,
+      "full_review_rate": 0.5,
+      "full_fraud_review_rate": 0.25,
+      "full_citations": 22,
+      "full_invalid_citations": 0,
+      "naive_citations": 13,
+      "naive_resolved_citations": 0,
+      "naive_overpaid_eur": 12750.0,
+      "naive_overpaid_per_case_eur": 3187.5,
+      "review_cost_eur": 12.5,
+      "full_wrong_automatic_approvals": 0,
+      "naive_wrong_automatic_approvals": 2
+    },
+    "generes": {
+      "cases": 50,
+      "full_decision_accuracy": 1.0,
+      "naive_decision_accuracy": 0.3,
+      "full_automatic_rate": 0.4,
+      "full_review_rate": 0.6,
+      "full_fraud_review_rate": 0.2,
+      "full_citations": 305,
+      "full_invalid_citations": 0,
+      "naive_citations": 185,
+      "naive_resolved_citations": 0,
+      "naive_overpaid_eur": 148960.0,
+      "naive_overpaid_per_case_eur": 2979.2,
+      "review_cost_eur": 15.0,
+      "full_wrong_automatic_approvals": 0,
+      "naive_wrong_automatic_approvals": 35
+    },
+    "portefeuille": {
+      "cases": 100,
+      "full_decision_accuracy": 1.0,
+      "naive_decision_accuracy": 0.8,
+      "full_automatic_rate": 0.8,
+      "full_review_rate": 0.2,
+      "full_fraud_review_rate": 0.05,
+      "full_citations": 775,
+      "full_invalid_citations": 0,
+      "naive_citations": 400,
+      "naive_resolved_citations": 0,
+      "naive_overpaid_eur": 120660.0,
+      "naive_overpaid_per_case_eur": 1206.6,
+      "review_cost_eur": 5.0,
+      "full_wrong_automatic_approvals": 0,
+      "naive_wrong_automatic_approvals": 20
+    }
+  },
+  "cout_revue_eur": 25.0,
+  "portfolio_composition": {
+    "S1_clean": 75,
+    "S9_duplicate_pair": 5,
+    "S3_amount_inflated": 5,
+    "S4_estimate_predates": 5,
+    "S8_combined_anomalies": 5,
+    "S7_low_quality_image": 5
+  },
+  "figure": "comparaison-naif.png",
+  "rows": {
+    "portefeuille": [
+      {
+        "claim_id": "PORT-001",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-002",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-003",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-004",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-005",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-006",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-007",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-008",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-009",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-010",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-011",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-012",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-013",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-014",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-015",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-016",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-017",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-018",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-019",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-020",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-021",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-022",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-023",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-024",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-025",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-026",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-027",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-028",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-029",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-030",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-031",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-032",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-033",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-034",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-035",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-036",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-037",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-038",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-039",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-040",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-041",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-042",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-043",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-044",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-045",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-046",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-047",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-048",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-049",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-050",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-051",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-052",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-053",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-054",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-055",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-056",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-057",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-058",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-059",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-060",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-061",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-062",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-063",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-064",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-065",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-066",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-067",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-068",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-069",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-070",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-071",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1950.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-072",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2750.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-073",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-074",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-075",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2250.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-076",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 600.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 600.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-077",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-078",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3150.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3150.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-079",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2500.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2500.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-080",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "full": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3350.0,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3350.0,
+          "correct": true,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 0.0
+        }
+      },
+      {
+        "claim_id": "PORT-081",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 11850.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 11850.0
+        }
+      },
+      {
+        "claim_id": "PORT-082",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3520.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 3520.0
+        }
+      },
+      {
+        "claim_id": "PORT-083",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 15250.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 15250.0
+        }
+      },
+      {
+        "claim_id": "PORT-084",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 12280.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 12280.0
+        }
+      },
+      {
+        "claim_id": "PORT-085",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 11750.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 11750.0
+        }
+      },
+      {
+        "claim_id": "PORT-086",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1900.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 1900.0
+        }
+      },
+      {
+        "claim_id": "PORT-087",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1350.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 1350.0
+        }
+      },
+      {
+        "claim_id": "PORT-088",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3750.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 3750.0
+        }
+      },
+      {
+        "claim_id": "PORT-089",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1200.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 1200.0
+        }
+      },
+      {
+        "claim_id": "PORT-090",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "medium",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 2550.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 2550.0
+        }
+      },
+      {
+        "claim_id": "PORT-091",
+        "expected": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 9580.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 9580.0
+        }
+      },
+      {
+        "claim_id": "PORT-092",
+        "expected": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 9170.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 9170.0
+        }
+      },
+      {
+        "claim_id": "PORT-093",
+        "expected": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 6260.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 6260.0
+        }
+      },
+      {
+        "claim_id": "PORT-094",
+        "expected": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 12530.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 12530.0
+        }
+      },
+      {
+        "claim_id": "PORT-095",
+        "expected": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "citation_errors": [],
+          "errors": []
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 6420.0,
+          "correct": false,
+          "citations": [
+            "damage-lateral.svg",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 6420.0
+        }
+      },
+      {
+        "claim_id": "PORT-096",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-03"
+          ],
+          "citation_errors": [],
+          "errors": [
+            "low_quality"
+          ]
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3550.0,
+          "correct": false,
+          "citations": [
+            "damage.png",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 3550.0
+        }
+      },
+      {
+        "claim_id": "PORT-097",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-03"
+          ],
+          "citation_errors": [],
+          "errors": [
+            "low_quality"
+          ]
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1850.0,
+          "correct": false,
+          "citations": [
+            "damage.png",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 1850.0
+        }
+      },
+      {
+        "claim_id": "PORT-098",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-03"
+          ],
+          "citation_errors": [],
+          "errors": [
+            "low_quality"
+          ]
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 3150.0,
+          "correct": false,
+          "citations": [
+            "damage.png",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 3150.0
+        }
+      },
+      {
+        "claim_id": "PORT-099",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-03"
+          ],
+          "citation_errors": [],
+          "errors": [
+            "low_quality"
+          ]
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1300.0,
+          "correct": false,
+          "citations": [
+            "damage.png",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 1300.0
+        }
+      },
+      {
+        "claim_id": "PORT-100",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "full": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "eligible": null,
+          "correct": true,
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-03"
+          ],
+          "citation_errors": [],
+          "errors": [
+            "low_quality"
+          ]
+        },
+        "naive": {
+          "decision": "covered",
+          "route": "automatic",
+          "eligible": 1450.0,
+          "correct": false,
+          "citations": [
+            "damage.png",
+            "estimate.txt",
+            "clause C-01",
+            "clause C-05"
+          ],
+          "resolved_citations": 0,
+          "total_citations": 4,
+          "overpaid": 1450.0
+        }
+      }
+    ]
+  }
+}

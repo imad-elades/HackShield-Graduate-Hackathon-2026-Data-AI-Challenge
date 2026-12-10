@@ -1,0 +1,31 @@
+{
+  "claim_id": "GEN-S8-03",
+  "domain": "auto",
+  "declared_at": "2026-09-09T09:30:00Z",
+  "estimated_amount_eur": 6560,
+  "incident": {
+    "date": "2026-09-08",
+    "type": "collision",
+    "description": "Major damage reported after an alleged overnight incident.",
+    "estimated_amount_eur": 6560
+  },
+  "policy": {
+    "policy_id": "POL-GEN-003",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 300,
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31"
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-lateral.svg"
+    },
+    {
+      "type": "pdf",
+      "path": "estimate.txt"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# Transcription reelle du service VeriClaim (FastAPI)
+# Genere le 2026-12-10 16:57 UTC par curl contre python3 -m uvicorn vericlaim.service.app:app
+
+$ curl -s localhost:8112/health
+{"status":"ok","version":"1.0.0","claims":0}
+
+$ POST /claims (dossier CLM-SVC-001, pare-chocs avant + devis)
+{"claim_id":"CLM-SVC-001","status":"created","created_at":"2026-12-10T16:57:08+00:00","updated_at":"2026-12-10T16:57:08+00:00","documents":[],"analyzed":false,"review":null}
+
+$ POST /claims/CLM-SVC-001/documents (2 pieces)
+{"claim_id":"CLM-SVC-001","added":["damage-left-side.svg","repair-estimate.txt"],"status":"documents_added"}
+
+$ POST /claims/CLM-SVC-001/analyze
+{
+  "status": "analyzed",
+  "decision": {
+    "decision": "covered",
+    "route": "automatic",
+    "eligible_amount_eur": 1550.0,
+    "confidence": 0.9817,
+    "needs_human_review": false,
+    "citations": [
+      "ev-form-incident-type",
+      "ev-policy-terms",
+      "ev-form-incident-date",
+      "ev-form-declared-amount",
+      "ev-doc-1-amount",
+      "ev-image-1-lateral",
+      "C-01",
+      "C-05"
+    ]
+  },
+  "duration_ms": 2.8
+}
+
+$ GET /claims/CLM-SVC-001
+{"claim_id":"CLM-SVC-001","status":"analyzed","created_at":"2026-12-10T16:57:08+00:00","updated_at":"2026-12-10T16:57:08+00:00","documents":["damage-left-side.svg","repair-estimate.txt"],"analyzed":true,"review":null}
+
+$ GET /claims/CLM-SVC-001/evidence (extrait)
+nb preuves: 10
+ids: ['ev-form-incident-date', 'ev-form-incident-type', 'ev-form-declared-amount', 'ev-policy-terms', 'ev-doc-1-amount', 'ev-doc-1-date', 'ev-doc-1-reference', 'ev-doc-1-zone', 'ev-image-1-lateral', 'ev-clause-c-01']
+
+$ POST /claims/CLM-SVC-001/review (desaccord du gestionnaire)
+{"claim_id":"CLM-SVC-001","machine":{"claim_id":"CLM-SVC-001","decision":"covered","route":"automatic","fraud_score":0.0,"fraud_signals":[],"eligible_amount_eur":1550.0,"citations":["ev-form-incident-type","ev-policy-terms","ev-form-incident-date","ev-form-declared-amount","ev-doc-1-amount","ev-image-1-lateral","C-01","C-05"],"confidence":0.9817,"needs_human_review":false,"explanation":"Collision couverte par la garantie collision_damage. Le montant eligible est le devis de 1850 EUR moins la franchise de 300 EUR, soit 1550 EUR.","flags":[],"rejected_citations":[]},"human_review":{"reviewer":"gestionnaire.test","verdict":"override","decision":"undetermined","comment":"Expertise complementaire demandee","reviewed_at":"2026-12-10T16:57:08+00:00","machine_decision":"covered","machine_route":"automatic"},"final_decision":"undetermined","final_source":"human","letter":"VeriClaim Mutual - Service indemnisation (prototype, donnees synthetiques)\n\nDossier: CLM-SVC-001\nPolice: POL-SYN-001\nSinistre declare le: 2026-11-17 (collision)\n\nObjet: prise en charge de votre sinistre\n\nMadame, Monsieur,\n\nNous avons examine les pieces de votre dossier. Le dommage declare est couvert par votre police POL-SYN-001.\nMontant du devis retenu: 1850 EUR.\nFranchise contractuelle appliquee: 300 EUR.\nMontant eligible au reglement: 1550 EUR.\n\nLe reglement sera effectue sur le compte associe a votre contrat.\n\nPieces et references utilisees:\n- ev-form-incident-type: Le sinistre declare est de type collision (type deduit du libelle libre).\n- ev-policy-terms: La police POL-SYN-001 couvre collision_damage du 2026-11-17 au 2026-11-17, franchise 300 EUR.\n- ev-form-incident-date: Le sinistre est declare le 2026-11-17.\n- ev-form-declared-amount: Le montant declare par l'assure est de 1850 EUR.\n- ev-doc-1-amount: Le devis repair-estimate.txt indique un montant de 1850 EUR.\n- ev-image-1-lateral: Image damage-left-side.svg: vue lateral, zone portiere avant gauche, gravite moderate (2.1 % de la surface).\n- C-01 (clause du contrat)\n- C-05 (clause du contrat)\n\nCe courrier est produit par un prototype de recherche. Les donnees du dossier sont synthetiques et aucune decision reelle d'assurance n'est prise.\n\nService indemnisation VeriClaim"}
+
+$ GET /claims/INCONNU
+HTTP 404

@@ -1,0 +1,21 @@
+file,url,label,note
+images_001_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/001/images_001_images_001.jpg,absent,carrosserie sans dommage visible
+images_001_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/001/images_001_images_007.jpg,absent,carrosserie sans dommage visible
+images_002_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/002/images_002_images_001.jpg,absent,carrosserie sans dommage visible
+images_002_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/002/images_002_images_007.jpg,present,"dommage visible (rayure, frottement ou enfoncement)"
+images_003_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/003/images_003_images_001.jpg,absent,carrosserie sans dommage visible
+images_003_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/003/images_003_images_007.jpg,present,"dommage visible (rayure, frottement ou enfoncement)"
+images_005_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/005/images_005_images_001.jpg,absent,carrosserie sans dommage visible
+images_005_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/005/images_005_images_007.jpg,absent,carrosserie sans dommage visible
+images_007_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/007/images_007_images_001.jpg,absent,carrosserie sans dommage visible
+images_007_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/007/images_007_images_007.jpg,present,"dommage visible (rayure, frottement ou enfoncement)"
+images_009_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/009/images_009_images_001.jpg,absent,carrosserie sans dommage visible
+images_009_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/009/images_009_images_007.jpg,absent,carrosserie sans dommage visible
+images_011_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/011/images_011_images_001.jpg,absent,carrosserie sans dommage visible
+images_011_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/011/images_011_images_007.jpg,present,"dommage visible (rayure, frottement ou enfoncement)"
+images_013_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/013/images_013_images_001.jpg,absent,carrosserie sans dommage visible
+images_013_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/013/images_013_images_007.jpg,present,"dommage visible (rayure, frottement ou enfoncement)"
+images_015_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/015/images_015_images_001.jpg,no_car,photo sans vehicule
+images_015_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/015/images_015_images_007.jpg,no_car,photo sans vehicule
+images_017_images_001.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/017/images_017_images_001.jpg,absent,carrosserie sans dommage visible
+images_017_images_007.jpg,https://huggingface.co/datasets/Naiscorp/car-damage-dataset/resolve/main/images/017/images_017_images_007.jpg,present,"dommage visible (rayure, frottement ou enfoncement)"

@@ -1,0 +1,231 @@
+{
+  "claim_id": "GEN-S9-04",
+  "decision": {
+    "claim_id": "GEN-S9-04",
+    "decision": "covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "eligible_amount_eur": 2500.0,
+    "citations": [
+      "ev-form-incident-type",
+      "ev-policy-terms",
+      "ev-form-incident-date",
+      "ev-form-declared-amount",
+      "ev-doc-1-amount",
+      "ev-image-1-lateral",
+      "C-01",
+      "C-05"
+    ],
+    "confidence": 0.9817,
+    "needs_human_review": false,
+    "explanation": "Collision couverte par la garantie collision_damage. Le montant eligible est le devis de 3000 EUR moins la franchise de 500 EUR, soit 2500 EUR.",
+    "flags": [],
+    "rejected_citations": []
+  },
+  "evidence_store": {
+    "claim_id": "GEN-S9-04",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "Le sinistre est declare le 2026-10-08.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-10-08",
+          "declared_at": "2026-10-09T09:30:00Z",
+          "reported_by": "policyholder"
+        },
+        "source_ref": "claim.json#/incident/date"
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "claim": "Le sinistre declare est de type collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision",
+          "type_inferred": false,
+          "description": "Lateral impact while parking."
+        },
+        "source_ref": "claim.json#/incident/type"
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "Le montant declare par l'assure est de 3000 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 3000.0
+        },
+        "source_ref": "claim.json#/estimated_amount_eur"
+      },
+      {
+        "evidence_id": "ev-policy-terms",
+        "source_type": "contract",
+        "claim": "La police POL-GEN-004 couvre collision_damage du 2026-01-01 au 2026-12-31, franchise 500 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-GEN-004",
+          "coverage": [
+            "collision_damage"
+          ],
+          "deductible_eur": 500.0,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "product": ""
+        },
+        "source_ref": "policies.json#POL-GEN-004"
+      },
+      {
+        "evidence_id": "ev-doc-1-amount",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt indique un montant de 3000 EUR.",
+        "confidence": 0.99,
+        "attributes": {
+          "amount_eur": 3000.0,
+          "line": "Montant total TTC: 3000 EUR"
+        },
+        "source_ref": "estimate.txt#Montant total TTC: 3000 EUR"
+      },
+      {
+        "evidence_id": "ev-doc-1-date",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt est date du 2026-10-09.",
+        "confidence": 0.97,
+        "attributes": {
+          "document_date": "2026-10-09"
+        },
+        "source_ref": "estimate.txt#2026-10-09"
+      },
+      {
+        "evidence_id": "ev-doc-1-reference",
+        "source_type": "pdf",
+        "claim": "Le devis porte la reference DEV-S9-04.",
+        "confidence": 0.95,
+        "attributes": {
+          "reference": "DEV-S9-04"
+        },
+        "source_ref": "estimate.txt#Reference"
+      },
+      {
+        "evidence_id": "ev-doc-1-zone",
+        "source_type": "pdf",
+        "claim": "Le devis concerne la zone: aile avant gauche et portiere avant gauche.",
+        "confidence": 0.93,
+        "attributes": {
+          "zone": "aile avant gauche et portiere avant gauche"
+        },
+        "source_ref": "estimate.txt#Zone"
+      },
+      {
+        "evidence_id": "ev-image-1-lateral",
+        "source_type": "image",
+        "claim": "Image damage-lateral.svg: vue lateral, zone portiere avant gauche, gravite moderate (2.1 % de la surface).",
+        "confidence": 0.9,
+        "attributes": {
+          "width": 1200.0,
+          "height": 700.0,
+          "damaged_area_ratio": 0.02122,
+          "severity": "moderate",
+          "view": "lateral",
+          "zone": "portiere avant gauche",
+          "labels": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche. DONNEE SYNTHETIQUE - DOMMAGE LATERAL Zone a analyser : portiere avant gauche",
+          "quality": 1.0,
+          "backend": "svg-vector",
+          "damage_regions": 1
+        },
+        "source_ref": "damage-lateral.svg#damage-region"
+      },
+      {
+        "evidence_id": "ev-clause-c-01",
+        "source_type": "contract",
+        "claim": "C-01 - Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "bm25_rank": 2,
+          "bm25_score": 4.711,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-01"
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [],
+      "level": "low",
+      "assessed": true,
+      "details": []
+    },
+    "consistency": {
+      "status": "consistent",
+      "issues": [],
+      "details": []
+    }
+  },
+  "letter": "VeriClaim Mutual - Service indemnisation (prototype, donnees synthetiques)\n\nDossier: GEN-S9-04\nPolice: POL-GEN-004\nSinistre declare le: 2026-10-08 (collision)\n\nObjet: prise en charge de votre sinistre\n\nMadame, Monsieur,\n\nNous avons examine les pieces de votre dossier. Le dommage declare est couvert par votre police POL-GEN-004.\nMontant du devis retenu: 3000 EUR.\nFranchise contractuelle appliquee: 500 EUR.\nMontant eligible au reglement: 2500 EUR.\n\nLe reglement sera effectue sur le compte associe a votre contrat.\n\nPieces et references utilisees:\n- ev-form-incident-type: Le sinistre declare est de type collision.\n- ev-policy-terms: La police POL-GEN-004 couvre collision_damage du 2026-01-01 au 2026-12-31, franchise 500 EUR.\n- ev-form-incident-date: Le sinistre est declare le 2026-10-08.\n- ev-form-declared-amount: Le montant declare par l'assure est de 3000 EUR.\n- ev-doc-1-amount: Le devis estimate.txt indique un montant de 3000 EUR.\n- ev-image-1-lateral: Image damage-lateral.svg: vue lateral, zone portiere avant gauche, gravite moderate (2.1 % de la surface).\n- C-01 (clause du contrat)\n- C-05 (clause du contrat)\n\nCe courrier est produit par un prototype de recherche. Les donnees du dossier sont synthetiques et aucune decision reelle d'assurance n'est prise.\n\nService indemnisation VeriClaim",
+  "steps": [
+    {
+      "name": "form",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "document",
+      "status": "ok",
+      "duration_ms": 0.06,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "image",
+      "status": "ok",
+      "duration_ms": 0.14,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "consistency",
+      "status": "ok",
+      "duration_ms": 0.05,
+      "detail": "statut consistent, 0 ecart(s)",
+      "warnings": []
+    },
+    {
+      "name": "contract",
+      "status": "ok",
+      "duration_ms": 0.21,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "fraud",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "detail": "score 0.00 (low)",
+      "warnings": []
+    },
+    {
+      "name": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "detail": "covered / automatic",
+      "warnings": []
+    },
+    {
+      "name": "letter",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "1307 caracteres",
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "schema_errors": [],
+  "duration_ms": 0.53
+}

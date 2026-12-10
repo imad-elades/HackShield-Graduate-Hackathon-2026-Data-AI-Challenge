@@ -1,0 +1,250 @@
+{
+  "claim_id": "GEN-S7-01",
+  "decision": {
+    "claim_id": "GEN-S7-01",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "ev-form-incident-type",
+      "ev-policy-terms",
+      "C-03"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "explanation": "Piece indispensable absente (une image de dommage exploitable). La clause C-03 impose une description et des preuves raisonnables du dommage: le dossier part en revue humaine, sans conclusion sur la fraude.",
+    "flags": [
+      "missing_damage_image"
+    ],
+    "rejected_citations": []
+  },
+  "evidence_store": {
+    "claim_id": "GEN-S7-01",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "Le sinistre est declare le 2026-08-04.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-08-04",
+          "declared_at": "2026-08-05T09:30:00Z",
+          "reported_by": "policyholder"
+        },
+        "source_ref": "claim.json#/incident/date"
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "claim": "Le sinistre declare est de type collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision",
+          "type_inferred": false,
+          "description": "Lateral impact while parking."
+        },
+        "source_ref": "claim.json#/incident/type"
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "Le montant declare par l'assure est de 4050 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 4050.0
+        },
+        "source_ref": "claim.json#/estimated_amount_eur"
+      },
+      {
+        "evidence_id": "ev-policy-terms",
+        "source_type": "contract",
+        "claim": "La police POL-GEN-001 couvre collision_damage du 2026-01-01 au 2026-12-31, franchise 500 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-GEN-001",
+          "coverage": [
+            "collision_damage"
+          ],
+          "deductible_eur": 500.0,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "product": ""
+        },
+        "source_ref": "policies.json#POL-GEN-001"
+      },
+      {
+        "evidence_id": "ev-doc-1-amount",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt indique un montant de 4050 EUR.",
+        "confidence": 0.99,
+        "attributes": {
+          "amount_eur": 4050.0,
+          "line": "Montant total TTC: 4050 EUR"
+        },
+        "source_ref": "estimate.txt#Montant total TTC: 4050 EUR"
+      },
+      {
+        "evidence_id": "ev-doc-1-date",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt est date du 2026-08-05.",
+        "confidence": 0.97,
+        "attributes": {
+          "document_date": "2026-08-05"
+        },
+        "source_ref": "estimate.txt#2026-08-05"
+      },
+      {
+        "evidence_id": "ev-doc-1-reference",
+        "source_type": "pdf",
+        "claim": "Le devis porte la reference DEV-S7-01.",
+        "confidence": 0.95,
+        "attributes": {
+          "reference": "DEV-S7-01"
+        },
+        "source_ref": "estimate.txt#Reference"
+      },
+      {
+        "evidence_id": "ev-doc-1-zone",
+        "source_type": "pdf",
+        "claim": "Le devis concerne la zone: aile avant gauche et portiere avant gauche.",
+        "confidence": 0.93,
+        "attributes": {
+          "zone": "aile avant gauche et portiere avant gauche"
+        },
+        "source_ref": "estimate.txt#Zone"
+      },
+      {
+        "evidence_id": "ev-clause-c-01",
+        "source_type": "contract",
+        "claim": "C-01 - Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "bm25_rank": 2,
+          "bm25_score": 4.231,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-01"
+      },
+      {
+        "evidence_id": "ev-clause-c-03",
+        "source_type": "contract",
+        "claim": "C-03 - Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "bm25_rank": 0,
+          "bm25_score": 0.0,
+          "selection": "regle-hors-top"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-03"
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [],
+      "level": "unknown",
+      "assessed": false,
+      "details": [
+        {
+          "code": "insufficient_evidence",
+          "label": "pieces indispensables absentes: risque de fraude non evaluable",
+          "evidence_ids": []
+        }
+      ]
+    },
+    "consistency": {
+      "status": "ambiguous",
+      "issues": [
+        "Aucune image montrant un dommage exploitable."
+      ],
+      "details": [
+        {
+          "code": "missing_damage_image",
+          "severity": "blocking",
+          "label": "Aucune image montrant un dommage exploitable.",
+          "evidence_ids": [
+            "ev-form-incident-type"
+          ]
+        }
+      ]
+    }
+  },
+  "letter": "VeriClaim Mutual - Service indemnisation (prototype, donnees synthetiques)\n\nDossier: GEN-S7-01\nPolice: POL-GEN-001\nSinistre declare le: 2026-08-04 (collision)\n\nObjet: dossier en cours d'examen\n\nMadame, Monsieur,\n\nVotre dossier est complet sur le plan administratif mais une verification est necessaire avant toute decision.\nMotif: Piece indispensable absente (une image de dommage exploitable). La clause C-03 impose une description et des preuves raisonnables du dommage: le dossier part en revue humaine, sans conclusion sur la fraude.\n\nUn gestionnaire vous contactera si une piece complementaire est necessaire.\n\nPieces et references utilisees:\n- ev-form-incident-type: Le sinistre declare est de type collision.\n- ev-policy-terms: La police POL-GEN-001 couvre collision_damage du 2026-01-01 au 2026-12-31, franchise 500 EUR.\n- C-03 (clause du contrat)\n\nCe courrier est produit par un prototype de recherche. Les donnees du dossier sont synthetiques et aucune decision reelle d'assurance n'est prise.\n\nService indemnisation VeriClaim",
+  "steps": [
+    {
+      "name": "form",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "document",
+      "status": "ok",
+      "duration_ms": 0.07,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "image",
+      "status": "ok",
+      "duration_ms": 29.78,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "consistency",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "detail": "statut ambiguous, 1 ecart(s)",
+      "warnings": []
+    },
+    {
+      "name": "contract",
+      "status": "ok",
+      "duration_ms": 0.26,
+      "detail": "",
+      "warnings": [
+        "clause C-03 retenue par les regles mais absente du top BM25"
+      ]
+    },
+    {
+      "name": "fraud",
+      "status": "ok",
+      "duration_ms": 0.04,
+      "detail": "score 0.00 (unknown)",
+      "warnings": []
+    },
+    {
+      "name": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.04,
+      "detail": "undetermined / human_review",
+      "warnings": []
+    },
+    {
+      "name": "letter",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "1036 caracteres",
+      "warnings": []
+    }
+  ],
+  "errors": [
+    {
+      "step": "image",
+      "state": "low_quality",
+      "detail": "image illisible: damage.png",
+      "source": "/downloads/super-i-vericlaim/data/generated/cases/GEN-S7-01/damage.png",
+      "partial": null
+    }
+  ],
+  "schema_errors": [],
+  "duration_ms": 30.3
+}

@@ -11,3 +11,19 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+# artefacts locaux: le rapport part par email, il ne va pas dans le depot
+docs/RAPPORT_*.pdf
+RAPPORT_*.pdf
+vericlaim-team.json
+models/
+
+# source LaTeX du rapport: le PDF n'est pas versionne (il porte les adresses des membres)
+docs/rapport/equipe.tex
+docs/rapport/*.pdf
+docs/rapport/*.log
+docs/rapport/*.aux
+docs/rapport/*.out
+docs/rapport/*.toc
+
+# sorties locales des essais du service HTTP (regenerables via docs/service-demo.txt)
+results/service/

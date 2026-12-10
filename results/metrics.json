@@ -1,0 +1,690 @@
+{
+  "generated_at": "2026-12-09 10:24 UTC",
+  "version": "1.0.0",
+  "official": {
+    "rows": [
+      {
+        "claim_id": "CLM-SYN-001",
+        "expected": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "observed": {
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-05"
+          ],
+          "fraud_score": 0,
+          "eligible_amount_eur": 1550.0,
+          "confidence": 0.9816666666666668
+        },
+        "citation_errors": [],
+        "schema_errors": [],
+        "duration_ms": 0.8272670000053495,
+        "errors": [],
+        "steps": [
+          {
+            "name": "form",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "document",
+            "status": "ok",
+            "duration_ms": 0.06,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "image",
+            "status": "ok",
+            "duration_ms": 0.14,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "consistency",
+            "status": "ok",
+            "duration_ms": 0.05,
+            "detail": "statut consistent, 0 ecart(s)",
+            "warnings": []
+          },
+          {
+            "name": "contract",
+            "status": "ok",
+            "duration_ms": 0.23,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "fraud",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "score 0.00 (low)",
+            "warnings": []
+          },
+          {
+            "name": "arbiter",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "covered / automatic",
+            "warnings": []
+          },
+          {
+            "name": "letter",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "1347 caracteres",
+            "warnings": []
+          }
+        ],
+        "explanation": "Collision couverte par la garantie collision_damage. Le montant eligible est le devis de 1850 EUR moins la franchise de 300 EUR, soit 1550 EUR."
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "expected": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "observed": {
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_level": "unknown",
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-03"
+          ],
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "confidence": 0.6
+        },
+        "citation_errors": [],
+        "schema_errors": [],
+        "duration_ms": 0.8140109999885681,
+        "errors": [],
+        "steps": [
+          {
+            "name": "form",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "document",
+            "status": "ok",
+            "duration_ms": 0.0,
+            "detail": "",
+            "warnings": [
+              "aucune piece documentaire fournie"
+            ]
+          },
+          {
+            "name": "image",
+            "status": "ok",
+            "duration_ms": 0.18,
+            "detail": "",
+            "warnings": [
+              "damage-front-bumper.svg: aucun dommage detecte"
+            ]
+          },
+          {
+            "name": "consistency",
+            "status": "ok",
+            "duration_ms": 0.04,
+            "detail": "statut ambiguous, 2 ecart(s)",
+            "warnings": []
+          },
+          {
+            "name": "contract",
+            "status": "ok",
+            "duration_ms": 0.15,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "fraud",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "score 0.00 (unknown)",
+            "warnings": []
+          },
+          {
+            "name": "arbiter",
+            "status": "ok",
+            "duration_ms": 0.12,
+            "detail": "undetermined / human_review",
+            "warnings": []
+          },
+          {
+            "name": "letter",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "1088 caracteres",
+            "warnings": []
+          }
+        ],
+        "explanation": "Piece indispensable absente (le devis de reparation et une image de dommage exploitable). La clause C-03 impose une description et des preuves raisonnables du dommage: le dossier part en revue humaine, sans conclusion sur la fraude."
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "expected": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "observed": {
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_level": "high",
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "ev-form-incident-date",
+            "ev-form-declared-amount",
+            "ev-doc-1-amount",
+            "ev-image-1-lateral",
+            "C-01",
+            "C-04"
+          ],
+          "fraud_score": 1.0,
+          "eligible_amount_eur": null,
+          "confidence": 0.6
+        },
+        "citation_errors": [],
+        "schema_errors": [],
+        "duration_ms": 0.8893079999836573,
+        "errors": [],
+        "steps": [
+          {
+            "name": "form",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "document",
+            "status": "ok",
+            "duration_ms": 0.06,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "image",
+            "status": "ok",
+            "duration_ms": 0.16,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "consistency",
+            "status": "ok",
+            "duration_ms": 0.06,
+            "detail": "statut inconsistent, 3 ecart(s)",
+            "warnings": []
+          },
+          {
+            "name": "contract",
+            "status": "ok",
+            "duration_ms": 0.23,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "fraud",
+            "status": "ok",
+            "duration_ms": 0.03,
+            "detail": "score 1.00 (high)",
+            "warnings": []
+          },
+          {
+            "name": "arbiter",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "undetermined / fraud_review",
+            "warnings": []
+          },
+          {
+            "name": "letter",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "1465 caracteres",
+            "warnings": []
+          }
+        ],
+        "explanation": "Le sinistre releve de la garantie collision_damage, mais le dossier presente des contradictions materielles entre les pieces. La clause C-04 impose une revue de fraude: aucun montant n'est calcule et aucune conclusion de couverture n'est rendue."
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "expected": {
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "required_citations": [
+            "C-02"
+          ]
+        },
+        "observed": {
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_level": "low",
+          "citations": [
+            "ev-form-incident-type",
+            "ev-policy-terms",
+            "C-02"
+          ],
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "confidence": 0.85
+        },
+        "citation_errors": [],
+        "schema_errors": [],
+        "duration_ms": 0.6101129999933619,
+        "errors": [],
+        "steps": [
+          {
+            "name": "form",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "document",
+            "status": "ok",
+            "duration_ms": 0.06,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "image",
+            "status": "ok",
+            "duration_ms": 0.0,
+            "detail": "",
+            "warnings": [
+              "aucune image de dommage fournie"
+            ]
+          },
+          {
+            "name": "consistency",
+            "status": "ok",
+            "duration_ms": 0.05,
+            "detail": "statut inconsistent, 3 ecart(s)",
+            "warnings": []
+          },
+          {
+            "name": "contract",
+            "status": "ok",
+            "duration_ms": 0.17,
+            "detail": "",
+            "warnings": []
+          },
+          {
+            "name": "fraud",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "score 0.00 (low)",
+            "warnings": []
+          },
+          {
+            "name": "arbiter",
+            "status": "ok",
+            "duration_ms": 0.02,
+            "detail": "not_covered / automatic",
+            "warnings": []
+          },
+          {
+            "name": "letter",
+            "status": "ok",
+            "duration_ms": 0.01,
+            "detail": "1030 caracteres",
+            "warnings": []
+          }
+        ],
+        "explanation": "Le sinistre declare est de type mechanical_failure. La clause C-02 exclut la defaillance mecanique sans collision assuree de la garantie collision."
+      }
+    ],
+    "summary": {
+      "human_review_rate": 0.5,
+      "cases": 4,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "fraud_level_accuracy": 1.0,
+      "citation_validity_rate": 1.0,
+      "required_citation_rate": 1.0,
+      "schema_conformity_rate": 1.0
+    }
+  },
+  "generated": {
+    "human_review_rate": 0.6,
+    "cases": 50,
+    "decision_accuracy": 1.0,
+    "route_accuracy": 1.0,
+    "fraud_level_accuracy": 1.0,
+    "citation_validity_rate": 1.0,
+    "required_citation_rate": 1.0,
+    "schema_conformity_rate": 1.0,
+    "per_scenario": {
+      "S1_clean": {
+        "human_review_rate": 0.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S2_missing_estimate": {
+        "human_review_rate": 1.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S3_amount_inflated": {
+        "human_review_rate": 1.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S4_estimate_predates": {
+        "human_review_rate": 1.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S5_excluded_mechanical": {
+        "human_review_rate": 0.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S6_outside_window": {
+        "human_review_rate": 0.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S7_low_quality_image": {
+        "human_review_rate": 1.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S8_combined_anomalies": {
+        "human_review_rate": 1.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S9_duplicate_pair": {
+        "human_review_rate": 0.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      },
+      "S9_duplicate_resubmission": {
+        "human_review_rate": 1.0,
+        "cases": 5,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "fraud_level_accuracy": 1.0,
+        "citation_validity_rate": 1.0,
+        "required_citation_rate": 1.0,
+        "schema_conformity_rate": 1.0
+      }
+    },
+    "route_confusion": {
+      "labels": [
+        "automatic",
+        "fraud_review",
+        "human_review"
+      ],
+      "matrix": {
+        "automatic": {
+          "automatic": 20,
+          "fraud_review": 0,
+          "human_review": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "fraud_review": 10,
+          "human_review": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "fraud_review": 0,
+          "human_review": 20
+        }
+      }
+    },
+    "decision_confusion": {
+      "labels": [
+        "covered",
+        "not_covered",
+        "undetermined"
+      ],
+      "matrix": {
+        "covered": {
+          "covered": 10,
+          "not_covered": 0,
+          "undetermined": 0
+        },
+        "not_covered": {
+          "covered": 0,
+          "not_covered": 10,
+          "undetermined": 0
+        },
+        "undetermined": {
+          "covered": 0,
+          "not_covered": 0,
+          "undetermined": 30
+        }
+      }
+    },
+    "signals": {
+      "per_signal": {
+        "amount_gap": {
+          "scenario": "S3_amount_inflated",
+          "cases": 5,
+          "detected": 5,
+          "rate": 1.0
+        },
+        "estimate_before_incident": {
+          "scenario": "S4_estimate_predates",
+          "cases": 5,
+          "detected": 5,
+          "rate": 1.0
+        },
+        "severity_mismatch": {
+          "scenario": "S8_combined_anomalies",
+          "cases": 5,
+          "detected": 5,
+          "rate": 1.0
+        },
+        "duplicate_claim": {
+          "scenario": "S9_duplicate_resubmission",
+          "cases": 5,
+          "detected": 5,
+          "rate": 1.0
+        }
+      },
+      "clean_cases": 20,
+      "clean_false_positives": 0,
+      "clean_false_positive_rate": 0.0
+    }
+  },
+  "perturbations": [
+    {
+      "name": "P1_piece_retiree",
+      "expectation": "undetermined + revue humaine, clause C-03",
+      "passed": true,
+      "observed": "undetermined/human_review",
+      "detail": ""
+    },
+    {
+      "name": "P2_image_illisible",
+      "expectation": "etat low_quality enregistre, decision degradee, chaine non interrompue",
+      "passed": true,
+      "observed": "etats=['low_quality'] route=human_review",
+      "detail": ""
+    },
+    {
+      "name": "P3_devis_anterieur",
+      "expectation": "signal estimate_before_incident et revue humaine",
+      "passed": true,
+      "observed": "signaux=['estimate_before_incident'] route=human_review",
+      "detail": ""
+    },
+    {
+      "name": "P4_type_non_supporte",
+      "expectation": "invalid_input a l'ingestion",
+      "passed": true,
+      "observed": "invalid_input",
+      "detail": ""
+    },
+    {
+      "name": "P5_police_absente",
+      "expectation": "invalid_input a l'ingestion",
+      "passed": true,
+      "observed": "invalid_input",
+      "detail": ""
+    },
+    {
+      "name": "P6_citation_inventee",
+      "expectation": "citation inventee retiree, decision rendue sans erreur",
+      "passed": true,
+      "observed": "citations=8 route=automatic erreurs=0",
+      "detail": ""
+    },
+    {
+      "name": "P7_decision_non_soutenue",
+      "expectation": "etat citation_invalid, sortie rejetee, revue humaine",
+      "passed": true,
+      "observed": "etats=['citation_invalid'] route=human_review",
+      "detail": ""
+    }
+  ],
+  "stability": {
+    "variants": 90,
+    "stable": 90,
+    "stability_rate": 1.0,
+    "flips": []
+  },
+  "ablations": [
+    {
+      "ablation": "sans_agent_image",
+      "cases": 50,
+      "changed_decision": 10,
+      "changed_route": 15,
+      "changed_route_rate": 0.3,
+      "examples": [
+        "GEN-S1-01: covered/automatic -> undetermined/human_review",
+        "GEN-S1-02: covered/automatic -> undetermined/human_review",
+        "GEN-S1-03: covered/automatic -> undetermined/human_review"
+      ]
+    },
+    {
+      "ablation": "sans_auditeur_coherence",
+      "cases": 50,
+      "changed_decision": 25,
+      "changed_route": 20,
+      "changed_route_rate": 0.4,
+      "examples": [
+        "GEN-S3-01: undetermined/human_review -> covered/automatic",
+        "GEN-S3-02: undetermined/human_review -> covered/automatic",
+        "GEN-S3-03: undetermined/human_review -> covered/automatic"
+      ]
+    }
+  ],
+  "operations": {
+    "latency_ms": {
+      "mean": 1.45,
+      "p50": 0.91,
+      "p95": 1.06,
+      "max": 30.81
+    },
+    "per_step_mean_ms": {
+      "form": 0.014,
+      "document": 0.058,
+      "image": 0.691,
+      "consistency": 0.06,
+      "contract": 0.199,
+      "fraud": 0.024,
+      "arbiter": 0.025,
+      "letter": 0.01
+    },
+    "agent_errors": {
+      "image": 5
+    },
+    "error_states": {
+      "low_quality": 5
+    },
+    "perturbations_passed": 7,
+    "perturbations_total": 7
+  },
+  "figures": [
+    "confusion-routage.png",
+    "scores-fraude.png",
+    "latence-etapes.png",
+    "routage-par-scenario.png"
+  ]
+}

@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-S4-01
+Vehicule: modele fictif VC-01
+Zone: aile avant gauche et portiere avant gauche
+Montant total TTC: 2400 EUR
+Date du devis: 2026-05-11

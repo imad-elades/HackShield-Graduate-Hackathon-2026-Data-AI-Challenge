@@ -1,0 +1,27 @@
+{
+  "claim_id": "GEN-S5-05",
+  "domain": "auto",
+  "declared_at": "2026-07-06T09:30:00Z",
+  "estimated_amount_eur": 3050,
+  "incident": {
+    "date": "2026-07-05",
+    "type": "mechanical_failure",
+    "description": "Engine failure without a collision.",
+    "estimated_amount_eur": 3050
+  },
+  "policy": {
+    "policy_id": "POL-GEN-005",
+    "coverage": [
+      "third_party_liability"
+    ],
+    "deductible_eur": 750,
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31"
+  },
+  "attachments": [
+    {
+      "type": "pdf",
+      "path": "estimate.txt"
+    }
+  ]
+}

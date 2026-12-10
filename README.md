@@ -1,5 +1,15 @@
 # VeriClaim Hackathon
 
+> **Equipe Super-i** - solution livree pour le HackShield Graduate Hackathon 2026 (track Data & AI).
+>
+> Installation et lancement: voir [SOLUTION.md](SOLUTION.md).
+> Rapport: source LaTeX [docs/rapport/rapport.tex](docs/rapport/rapport.tex), compilation en une commande (section Rapport ci-dessous). Le PDF n'est pas versionne: il porte les adresses des membres.
+> Resultats mesures: [results/metrics.md](results/metrics.md), tableau de bord: [results/dashboard.html](results/dashboard.html).
+>
+> Branche: `BRANCH_Super-i` (format demande par l'organisateur: BRANCH_SQUAD Nom, avec le nom d'equipe Super-i). Les fichiers du kit de depart sont conserves tels quels;
+> les ajouts sont decrits dans [SOLUTION.md](SOLUTION.md).
+
+
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
@@ -69,6 +79,43 @@ data/vehide/             Instructions pour le dataset image principal
 ## Services optionnels
 
 Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+
+## Detecteur d'images optionnel
+
+L'agent image livre par defaut est une segmentation couleur: elle lit les illustrations
+du jeu synthetique, pas une photo quelconque. Un second backend, eteint par defaut, s'appuie
+sur un detecteur pre-entraine public (`vineetsarpal/yolov11n-car-damage`, poids Apache 2.0
+non commites, 14 classes de dommages).
+
+```bash
+pip install ultralytics                 # dependance optionnelle, AGPL-3.0
+python3 scripts/fetch_detector.py       # ecrit models/yolov11n-car-damage.pt
+export VERICLAIM_DETECTOR=1
+python3 scripts/evaluate_vision.py      # mesure sur photos reelles annotees
+```
+
+Ce backend est un signal d'appui, jamais une decision: il ajoute une preuve
+`ev-image-<n>-detector` et, en cas de desaccord avec la segmentation, un drapeau qui route
+le dossier vers la revue humaine. Mesure du 10 decembre sur 18 photos reelles annotees a la
+main: precision 0,67, rappel 0,67, taux de faux positifs 0,17 sur les voitures saines,
+190 ms par image sur un coeur. Sur les 54 dossiers evalues, detecteur allume ou eteint donne
+les memes decisions. Un faux positif a 0,81 sur une voiture impeccable figure dans le rapport,
+section 10.6.
+
+## Rapport
+
+Le rapport est ecrit en LaTeX et se compile en une commande, a partir des chiffres de `results/metrics.json`:
+
+    cd docs/rapport
+    tectonic -X compile rapport.tex
+
+`tectonic` se telecharge seul, sans installation de TeX Live complete. Sur une machine
+equipee, `pdflatex rapport.tex` fonctionne aussi si `booktabs`, `listings`, `caption`,
+`fancyhdr` et `fontspec`/`tex-gyre` sont installes (sinon: `lualatex`).
+
+Les adresses des membres ne sont pas dans le depot: elles vivent dans `docs/rapport/equipe.tex`,
+non versionne, ecrit par `scripts/make_report_tex.py` a partir de `vericlaim-team.json`. Sans ce
+fichier, la page de titre affiche `a completer` et le reste du document compile normalement.
 
 ## Licence des donnees
 

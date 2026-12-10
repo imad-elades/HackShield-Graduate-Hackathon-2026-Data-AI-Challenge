@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriClaim — Interface locale de test</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-soft: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #0b1220;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header .sub {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #e2e8f0;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-soft);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preset-btn {
+      text-align: left;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .preset-btn .top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .preset-btn .desc {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    .primary-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .primary-btn:hover { filter: brightness(1.08); }
+    .secondary-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--panel-soft);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .results-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi .k-label { font-size: 0.75rem; color: var(--muted); }
+    .kpi .k-val { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge.green { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .badge.red { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .badge.amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .badge.purple { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; }
+    .badge.blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--panel-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+    }
+    .evidence-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-soft);
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .evidence-item.cited {
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+    .evidence-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+    }
+    pre.letter {
+      margin: 0;
+      white-space: pre-wrap;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .error-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>VeriClaim <span class="badge blue">Équipe Super-i</span></h1>
+      <div class="sub">Prototype déterministe de tri et d'arbitrage de sinistres automobiles</div>
+    </div>
+    <div class="sub">Moteur : <code>vericlaim.orchestrator.run</code> • Localhost</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabPresets" onclick="switchTab('presets')">Dossiers existants</button>
+        <button class="tab-btn" id="tabCustom" onclick="switchTab('custom')">Nouveau sinistre</button>
+      </div>
+
+      <div id="panelPresets">
+        <h2>Jeu officiel & démo</h2>
+        <p class="muted">Cliquez sur un dossier pour exécuter la chaîne complète et inspecter les preuves.</p>
+        <div id="presetList" class="preset-list">Chargement...</div>
+      </div>
+
+      <div id="panelCustom" class="hidden">
+        <h2>Simuler un dossier</h2>
+        <form id="customForm" onsubmit="submitCustom(event)">
+          <div class="form-grid">
+            <div>
+              <label>ID Dossier</label>
+              <input id="f_claim_id" value="CLM-TEST-001" required />
+            </div>
+            <div>
+              <label>ID Police</label>
+              <input id="f_policy_id" value="POL-TEST-001" required />
+            </div>
+            <div>
+              <label>Garantie(s) (séparées par virgule)</label>
+              <input id="f_coverage" value="collision_damage" required />
+            </div>
+            <div>
+              <label>Franchise (EUR)</label>
+              <input id="f_deductible" type="number" step="1" min="0" value="300" required />
+            </div>
+            <div>
+              <label>Début couverture</label>
+              <input id="f_eff_from" type="date" value="2026-01-01" required />
+            </div>
+            <div>
+              <label>Fin couverture</label>
+              <input id="f_eff_to" type="date" value="2026-12-31" required />
+            </div>
+            <div>
+              <label>Date sinistre</label>
+              <input id="f_inc_date" type="date" value="2026-11-17" required />
+            </div>
+            <div>
+              <label>Type de sinistre</label>
+              <select id="f_inc_type">
+                <option value="collision">collision</option>
+                <option value="mechanical_failure">mechanical_failure</option>
+                <option value="glass">glass</option>
+                <option value="theft">theft</option>
+                <option value="fire">fire</option>
+                <option value="vandalism">vandalism</option>
+                <option value="weather">weather</option>
+                <option value="">(déduire du texte)</option>
+              </select>
+            </div>
+            <div class="full">
+              <label>Montant déclaré par l'assuré (EUR)</label>
+              <input id="f_amount" type="number" step="1" min="1" value="1850" required />
+            </div>
+            <div class="full">
+              <label>Description du sinistre</label>
+              <textarea id="f_desc">Choc latéral gauche lors d'une manœuvre de stationnement.</textarea>
+            </div>
+            <div class="full">
+              <label>Devis de réparation (laisser vide pour simuler pièce manquante)</label>
+              <textarea id="f_estimate">DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-TEST-001
+Vehicule: modele VC-01
+Zone: portiere avant gauche
+Montant total TTC: 1850 EUR
+Date du devis: 2026-11-18</textarea>
+            </div>
+            <div class="full">
+              <label>Image de démonstration (SVG du jeu)</label>
+              <select id="f_sample_img">
+                <option value="">Aucune image de démo</option>
+              </select>
+            </div>
+            <div class="full">
+              <label>Ou importer une image (PNG / JPG / SVG)</label>
+              <input id="f_upload_img" type="file" accept=".svg,.png,.jpg,.jpeg,.webp" multiple />
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">Analyser ce sinistre</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="results-col" id="resultsCol">
+      <div class="card">
+        <h2>Résultat de l'analyse</h2>
+        <p class="muted">Sélectionnez un dossier à gauche ou soumettez un nouveau sinistre pour afficher la décision, le score de fraude, l'EvidenceStore et la lettre générée.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentPreset = null;
+
+    function switchTab(tab) {
+      document.getElementById('tabPresets').classList.toggle('active', tab === 'presets');
+      document.getElementById('tabCustom').classList.toggle('active', tab === 'custom');
+      document.getElementById('panelPresets').classList.toggle('hidden', tab !== 'presets');
+      document.getElementById('panelCustom').classList.toggle('hidden', tab !== 'custom');
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function badgeClassForDecision(d) {
+      if (d === 'covered') return 'green';
+      if (d === 'not_covered') return 'red';
+      return 'amber';
+    }
+
+    function badgeClassForRoute(r) {
+      if (r === 'automatic') return 'green';
+      if (r === 'fraud_review') return 'red';
+      return 'amber';
+    }
+
+    function badgeClassForFraud(level) {
+      if (level === 'low') return 'green';
+      if (level === 'high') return 'red';
+      if (level === 'medium') return 'amber';
+      return 'purple';
+    }
+
+    async function loadPresets() {
+      const res = await fetch('/api/presets');
+      const data = await res.json();
+      const list = document.getElementById('presetList');
+      list.innerHTML = '';
+      data.presets.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'preset-btn';
+        btn.dataset.id = p.id;
+        btn.innerHTML = `
+          <div class="top">
+            <span>${esc(p.label)}</span>
+            <span>${p.amount ? esc(p.amount) + ' EUR' : ''}</span>
+          </div>
+          <div class="desc">${esc(p.type || '')} — ${esc(p.description || '')}</div>
+        `;
+        btn.onclick = () => runPreset(p.id);
+        list.appendChild(btn);
+      });
+
+      const imgSelect = document.getElementById('f_sample_img');
+      (data.sample_images || []).forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        if (name === 'damage-left-side.svg') opt.selected = true;
+        imgSelect.appendChild(opt);
+      });
+
+      if (data.presets.length > 0) {
+        runPreset(data.presets[0].id);
+      }
+    }
+
+    async function runPreset(id) {
+      currentPreset = id;
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.toggle('selected', b.dataset.id === id);
+      });
+      renderLoading();
+      const res = await fetch('/api/analyze-preset', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({preset: id})
+      });
+      const data = await res.json();
+      if (!res.ok) return renderError(data);
+      renderResult(data);
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({name: file.name, data_base64: reader.result});
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitCustom(e) {
+      e.preventDefault();
+      renderLoading();
+      const files = Array.from(document.getElementById('f_upload_img').files || []);
+      const uploaded = await Promise.all(files.map(readFileAsBase64));
+
+      const payload = {
+        claim_id: document.getElementById('f_claim_id').value,
+        policy_id: document.getElementById('f_policy_id').value,
+        coverage: document.getElementById('f_coverage').value,
+        deductible_eur: document.getElementById('f_deductible').value,
+        effective_from: document.getElementById('f_eff_from').value,
+        effective_to: document.getElementById('f_eff_to').value,
+        incident_date: document.getElementById('f_inc_date').value,
+        incident_type: document.getElementById('f_inc_type').value,
+        declared_amount_eur: document.getElementById('f_amount').value,
+        description: document.getElementById('f_desc').value,
+        estimate_text: document.getElementById('f_estimate').value,
+        sample_image: document.getElementById('f_sample_img').value,
+        uploaded_images: uploaded
+      };
+
+      const res = await fetch('/api/analyze-custom', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) return renderError(data);
+      renderResult(data);
+    }
+
+    function renderLoading() {
+      document.getElementById('resultsCol').innerHTML = '<div class="card"><p class="muted">Analyse en cours...</p></div>';
+    }
+
+    function renderError(err) {
+      document.getElementById('resultsCol').innerHTML = `
+        <div class="error-box">
+          <strong>Erreur (${esc(err.error || 'erreur')})</strong><br/>
+          ${esc(err.detail || JSON.stringify(err))}
+        </div>`;
+    }
+
+    function copyLetter() {
+      const text = document.getElementById('letterPre')?.textContent || '';
+      navigator.clipboard?.writeText(text);
+    }
+
+    function renderResult(data) {
+      const dec = data.decision || {};
+      const store = data.evidence_store || {};
+      const fraud = store.fraud || {};
+      const consistency = store.consistency || {};
+      const citations = new Set(dec.citations || []);
+      const eligible = dec.eligible_amount_eur == null ? 'n/a' : `${Number(dec.eligible_amount_eur).toFixed(0)} EUR`;
+      const summary = data.input_summary || {};
+      const warnings = (data.steps || []).flatMap(s => s.warnings || []);
+      const errors = data.errors || [];
+
+      const evidencesHtml = (store.evidences || []).map(ev => {
+        const isCited = citations.has(ev.evidence_id);
+        return `
+          <div class="evidence-item ${isCited ? 'cited' : ''}">
+            <div class="evidence-head">
+              <div>
+                <code>${esc(ev.evidence_id)}</code>
+                <span class="badge blue">${esc(ev.source_type)}</span>
+                ${isCited ? '<span class="badge green">cité</span>' : ''}
+              </div>
+              <span class="muted">conf=${Number(ev.confidence).toFixed(2)}</span>
+            </div>
+            <div>${esc(ev.claim)}</div>
+          </div>`;
+      }).join('');
+
+      const stepsHtml = (data.steps || []).map(st => `
+        <tr>
+          <td><code>${esc(st.name)}</code></td>
+          <td><span class="badge ${st.status === 'ok' ? 'green' : 'red'}">${esc(st.status)}</span></td>
+          <td>${Number(st.duration_ms).toFixed(2)} ms</td>
+          <td class="muted">${esc((st.warnings || []).join(' ; ') || st.detail || '—')}</td>
+        </tr>`).join('');
+
+      const signalsHtml = (fraud.signals || []).length
+        ? fraud.signals.map(s => `<span class="badge red" style="margin-right:6px;">${esc(s)}</span>`).join('')
+        : '<span class="muted">Aucun signal de fraude</span>';
+
+      document.getElementById('resultsCol').innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <h2 style="margin:0;">Dossier ${esc(data.claim_id)}</h2>
+            <div class="muted">Police <code>${esc(summary.policy_id || '')}</code> • Pièces : ${esc((summary.attachments || []).join(', ') || 'aucune')}</div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="k-label">Décision</div>
+              <div class="k-val"><span class="badge ${badgeClassForDecision(dec.decision)}">${esc(dec.decision)}</span></div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Routage</div>
+              <div class="k-val"><span class="badge ${badgeClassForRoute(dec.route)}">${esc(dec.route)}</span></div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Montant éligible</div>
+              <div class="k-val">${esc(eligible)}</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Score de fraude</div>
+              <div class="k-val">${Number(dec.fraud_score || 0).toFixed(2)} <span class="badge ${badgeClassForFraud(fraud.level)}">${esc(fraud.level || 'n/a')}</span></div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Confiance / Latence</div>
+              <div class="k-val">${Number(dec.confidence || 0).toFixed(2)} • ${Number(data.duration_ms || 0).toFixed(1)} ms</div>
+            </div>
+          </div>
+
+          <div class="explanation">${esc(dec.explanation || '')}</div>
+
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <div><strong>Cohérence :</strong> <span class="badge ${consistency.status === 'consistent' ? 'green' : 'amber'}">${esc(consistency.status)}</span></div>
+            <div><strong>Signaux fraude :</strong> ${signalsHtml}</div>
+          </div>
+
+          ${warnings.length ? `<div style="margin-top:10px;" class="muted"><strong>Avertissements :</strong> ${warnings.map(esc).join(' • ')}</div>` : ''}
+          ${errors.length ? `<div style="margin-top:10px;" class="error-box"><strong>Erreurs observées :</strong> ${errors.map(e => `${esc(e.step)}: ${esc(e.state)} (${esc(e.detail)})`).join(' ; ')}</div>` : ''}
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h2 style="margin:0;">Lettre générée</h2>
+            <button class="secondary-btn" onclick="copyLetter()">Copier</button>
+          </div>
+          <pre id="letterPre" class="letter">${esc(data.letter || '')}</pre>
+        </div>
+
+        <div class="card">
+          <h2>EvidenceStore (${(store.evidences || []).length} preuves, ${citations.size} citations retenues)</h2>
+          ${evidencesHtml || '<p class="muted">Aucune preuve enregistrée.</p>'}
+        </div>
+
+        <div class="card">
+          <h2>Trace d'exécution</h2>
+          <table>
+            <thead><tr><th>Étape</th><th>Statut</th><th>Durée</th><th>Détails / Avertissements</th></tr></thead>
+            <tbody>${stepsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    loadPresets();
+  </script>
+</body>
+</html>

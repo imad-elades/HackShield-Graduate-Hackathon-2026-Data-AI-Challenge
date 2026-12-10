@@ -1,0 +1,2 @@
+Pillow>=10.0        # images raster uniquement
+pypdf>=4.0          # devis au format PDF (sinon pdftotext)

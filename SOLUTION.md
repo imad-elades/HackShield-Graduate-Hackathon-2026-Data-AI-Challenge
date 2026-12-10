@@ -45,6 +45,10 @@ python3 -m vericlaim.cli run-folder data/sample-claim
 # dossier en attente de revue humaine
 python3 -m vericlaim.cli review --out results/official
 
+# Interface Web HTML locale (bibliotheque standard uniquement)
+python3 vericlaim-ui/server.py --port 8000
+# ouvrir http://127.0.0.1:8000
+
 # API locale minimale (bibliotheque standard)
 python3 -m vericlaim.cli serve --port 8000
 

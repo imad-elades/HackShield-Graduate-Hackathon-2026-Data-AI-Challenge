@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>VeriClaim - tableau de bord d'evaluation</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; color: #1d2430; }
+h1 { font-size: 20px; margin-bottom: 4px; }
+p.sub { color: #5b6675; margin-top: 0; }
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.card { border: 1px solid #d7dde5; border-radius: 8px; padding: 10px 14px; min-width: 150px; }
+.card span { display: block; font-size: 12px; color: #5b6675; }
+.card strong { font-size: 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border-bottom: 1px solid #e3e8ee; padding: 5px 8px; text-align: left; }
+th { background: #f4f6f9; font-weight: 600; }
+</style></head><body>
+<h1>VeriClaim - tableau de bord d'evaluation</h1>
+<p class="sub">Genere le 2026-12-09 10:24 UTC - version 1.0.0 - aucune donnee personnelle</p>
+<div class="cards">
+  <div class="card"><span>dossiers evalues</span><strong>50</strong></div>
+  <div class="card"><span>exactitude decision</span><strong>100.0 %</strong></div>
+  <div class="card"><span>exactitude routage</span><strong>100.0 %</strong></div>
+  <div class="card"><span>citations valides</span><strong>100.0 %</strong></div>
+  <div class="card"><span>latence moyenne</span><strong>1.4 ms</strong></div>
+  <div class="card"><span>perturbations OK</span><strong>7/7</strong></div>
+</div>
+<h2>Dossiers officiels</h2>
+<table><thead><tr><th>dossier</th><th>jeu</th><th>attendu</th><th>observe</th><th>fraude</th><th>citations</th><th>ms</th></tr></thead>
+<tbody>
+<tr><td>CLM-SYN-001</td><td>officiel</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.8</td></tr>
+<tr><td>CLM-SYN-002</td><td>officiel</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.8</td></tr>
+<tr><td>CLM-SYN-003</td><td>officiel</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>1.00 (high)</td><td>8</td><td>0.9</td></tr>
+<tr><td>CLM-SYN-004</td><td>officiel</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>3</td><td>0.6</td></tr>
+</tbody></table>
+<h2>Jeu genere (50 dossiers)</h2>
+<table><thead><tr><th>dossier</th><th>scenario</th><th>attendu</th><th>observe</th><th>fraude</th><th>citations</th><th>ms</th></tr></thead>
+<tbody>
+<tr><td>GEN-S1-01</td><td>S1_clean</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S1-02</td><td>S1_clean</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S1-03</td><td>S1_clean</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S1-04</td><td>S1_clean</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S1-05</td><td>S1_clean</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S2-01</td><td>S2_missing_estimate</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.7</td></tr>
+<tr><td>GEN-S2-02</td><td>S2_missing_estimate</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.8</td></tr>
+<tr><td>GEN-S2-03</td><td>S2_missing_estimate</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.8</td></tr>
+<tr><td>GEN-S2-04</td><td>S2_missing_estimate</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.9</td></tr>
+<tr><td>GEN-S2-05</td><td>S2_missing_estimate</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.8</td></tr>
+<tr><td>GEN-S3-01</td><td>S3_amount_inflated</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S3-02</td><td>S3_amount_inflated</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S3-03</td><td>S3_amount_inflated</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S3-04</td><td>S3_amount_inflated</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S3-05</td><td>S3_amount_inflated</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S4-01</td><td>S4_estimate_predates</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S4-02</td><td>S4_estimate_predates</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S4-03</td><td>S4_estimate_predates</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S4-04</td><td>S4_estimate_predates</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S4-05</td><td>S4_estimate_predates</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.45 (medium)</td><td>8</td><td>1.2</td></tr>
+<tr><td>GEN-S5-01</td><td>S5_excluded_mechanical</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>3</td><td>0.7</td></tr>
+<tr><td>GEN-S5-02</td><td>S5_excluded_mechanical</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>3</td><td>0.7</td></tr>
+<tr><td>GEN-S5-03</td><td>S5_excluded_mechanical</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>3</td><td>0.7</td></tr>
+<tr><td>GEN-S5-04</td><td>S5_excluded_mechanical</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>3</td><td>0.8</td></tr>
+<tr><td>GEN-S5-05</td><td>S5_excluded_mechanical</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>3</td><td>0.7</td></tr>
+<tr><td>GEN-S6-01</td><td>S6_outside_window</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>4</td><td>0.9</td></tr>
+<tr><td>GEN-S6-02</td><td>S6_outside_window</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>4</td><td>0.9</td></tr>
+<tr><td>GEN-S6-03</td><td>S6_outside_window</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>4</td><td>0.9</td></tr>
+<tr><td>GEN-S6-04</td><td>S6_outside_window</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>4</td><td>0.9</td></tr>
+<tr><td>GEN-S6-05</td><td>S6_outside_window</td><td>not_covered / automatic</td><td style='color:#1d7a46'>not_covered / automatic</td><td>0.00 (low)</td><td>4</td><td>0.9</td></tr>
+<tr><td>GEN-S7-01</td><td>S7_low_quality_image</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>30.8</td></tr>
+<tr><td>GEN-S7-02</td><td>S7_low_quality_image</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>1.0</td></tr>
+<tr><td>GEN-S7-03</td><td>S7_low_quality_image</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>1.0</td></tr>
+<tr><td>GEN-S7-04</td><td>S7_low_quality_image</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.9</td></tr>
+<tr><td>GEN-S7-05</td><td>S7_low_quality_image</td><td>undetermined / human_review</td><td style='color:#1d7a46'>undetermined / human_review</td><td>0.00 (unknown)</td><td>3</td><td>0.9</td></tr>
+<tr><td>GEN-S8-01</td><td>S8_combined_anomalies</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>1.00 (high)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S8-02</td><td>S8_combined_anomalies</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>1.00 (high)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S8-03</td><td>S8_combined_anomalies</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>1.00 (high)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S8-04</td><td>S8_combined_anomalies</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>1.00 (high)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S8-05</td><td>S8_combined_anomalies</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>1.00 (high)</td><td>8</td><td>1.1</td></tr>
+<tr><td>GEN-S9-01</td><td>S9_duplicate_pair</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>1.0</td></tr>
+<tr><td>GEN-S9-01B</td><td>S9_duplicate_resubmission</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>0.90 (high)</td><td>8</td><td>0.8</td></tr>
+<tr><td>GEN-S9-02</td><td>S9_duplicate_pair</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S9-02B</td><td>S9_duplicate_resubmission</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>0.90 (high)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S9-03</td><td>S9_duplicate_pair</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S9-03B</td><td>S9_duplicate_resubmission</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>0.90 (high)</td><td>8</td><td>0.8</td></tr>
+<tr><td>GEN-S9-04</td><td>S9_duplicate_pair</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S9-04B</td><td>S9_duplicate_resubmission</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>0.90 (high)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S9-05</td><td>S9_duplicate_pair</td><td>covered / automatic</td><td style='color:#1d7a46'>covered / automatic</td><td>0.00 (low)</td><td>8</td><td>0.9</td></tr>
+<tr><td>GEN-S9-05B</td><td>S9_duplicate_resubmission</td><td>undetermined / fraud_review</td><td style='color:#1d7a46'>undetermined / fraud_review</td><td>0.90 (high)</td><td>8</td><td>0.8</td></tr>
+</tbody></table>
+</body></html>

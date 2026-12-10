@@ -1,0 +1,273 @@
+{
+  "claim_id": "GEN-S3-05",
+  "decision": {
+    "claim_id": "GEN-S3-05",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.45,
+    "fraud_signals": [
+      "amount_gap (0.45): Montant declare 12250 EUR contre 3500 EUR sur le devis (facteur 3.50). [ev-form-declared-amount, ev-doc-1-amount]"
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "ev-form-incident-type",
+      "ev-policy-terms",
+      "ev-form-incident-date",
+      "ev-form-declared-amount",
+      "ev-doc-1-amount",
+      "ev-image-1-lateral",
+      "C-01",
+      "C-04"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "explanation": "Le sinistre releve de la garantie collision_damage, mais le dossier presente des contradictions materielles entre les pieces. La clause C-04 impose une revue de fraude: aucun montant n'est calcule et aucune conclusion de couverture n'est rendue.",
+    "flags": [
+      "amount_gap"
+    ],
+    "rejected_citations": []
+  },
+  "evidence_store": {
+    "claim_id": "GEN-S3-05",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "Le sinistre est declare le 2026-05-16.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-05-16",
+          "declared_at": "2026-05-17T09:30:00Z",
+          "reported_by": "policyholder"
+        },
+        "source_ref": "claim.json#/incident/date"
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "claim": "Le sinistre declare est de type collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision",
+          "type_inferred": false,
+          "description": "Lateral impact while parking."
+        },
+        "source_ref": "claim.json#/incident/type"
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "Le montant declare par l'assure est de 12250 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 12250.0
+        },
+        "source_ref": "claim.json#/estimated_amount_eur"
+      },
+      {
+        "evidence_id": "ev-policy-terms",
+        "source_type": "contract",
+        "claim": "La police POL-GEN-005 couvre collision_damage du 2026-01-01 au 2026-12-31, franchise 500 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-GEN-005",
+          "coverage": [
+            "collision_damage"
+          ],
+          "deductible_eur": 500.0,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "product": ""
+        },
+        "source_ref": "policies.json#POL-GEN-005"
+      },
+      {
+        "evidence_id": "ev-doc-1-amount",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt indique un montant de 3500 EUR.",
+        "confidence": 0.99,
+        "attributes": {
+          "amount_eur": 3500.0,
+          "line": "Montant total TTC: 3500 EUR"
+        },
+        "source_ref": "estimate.txt#Montant total TTC: 3500 EUR"
+      },
+      {
+        "evidence_id": "ev-doc-1-date",
+        "source_type": "pdf",
+        "claim": "Le devis estimate.txt est date du 2026-05-17.",
+        "confidence": 0.97,
+        "attributes": {
+          "document_date": "2026-05-17"
+        },
+        "source_ref": "estimate.txt#2026-05-17"
+      },
+      {
+        "evidence_id": "ev-doc-1-reference",
+        "source_type": "pdf",
+        "claim": "Le devis porte la reference DEV-S3-05.",
+        "confidence": 0.95,
+        "attributes": {
+          "reference": "DEV-S3-05"
+        },
+        "source_ref": "estimate.txt#Reference"
+      },
+      {
+        "evidence_id": "ev-doc-1-zone",
+        "source_type": "pdf",
+        "claim": "Le devis concerne la zone: aile avant gauche et portiere avant gauche.",
+        "confidence": 0.93,
+        "attributes": {
+          "zone": "aile avant gauche et portiere avant gauche"
+        },
+        "source_ref": "estimate.txt#Zone"
+      },
+      {
+        "evidence_id": "ev-image-1-lateral",
+        "source_type": "image",
+        "claim": "Image damage-lateral.svg: vue lateral, zone portiere avant gauche, gravite moderate (2.1 % de la surface).",
+        "confidence": 0.9,
+        "attributes": {
+          "width": 1200.0,
+          "height": 700.0,
+          "damaged_area_ratio": 0.02122,
+          "severity": "moderate",
+          "view": "lateral",
+          "zone": "portiere avant gauche",
+          "labels": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche. DONNEE SYNTHETIQUE - DOMMAGE LATERAL Zone a analyser : portiere avant gauche",
+          "quality": 1.0,
+          "backend": "svg-vector",
+          "damage_regions": 1
+        },
+        "source_ref": "damage-lateral.svg#damage-region"
+      },
+      {
+        "evidence_id": "ev-clause-c-01",
+        "source_type": "contract",
+        "claim": "C-01 - Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "bm25_rank": 2,
+          "bm25_score": 4.711,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-01"
+      },
+      {
+        "evidence_id": "ev-clause-c-04",
+        "source_type": "contract",
+        "claim": "C-04 - Fraud review: Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "bm25_rank": 3,
+          "bm25_score": 4.085,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-04"
+      }
+    ],
+    "fraud": {
+      "score": 0.45,
+      "signals": [
+        "amount_gap (0.45): Montant declare 12250 EUR contre 3500 EUR sur le devis (facteur 3.50). [ev-form-declared-amount, ev-doc-1-amount]"
+      ],
+      "level": "medium",
+      "assessed": true,
+      "details": [
+        {
+          "code": "amount_gap",
+          "weight": 0.45,
+          "label": "Montant declare 12250 EUR contre 3500 EUR sur le devis (facteur 3.50).",
+          "evidence_ids": [
+            "ev-form-declared-amount",
+            "ev-doc-1-amount"
+          ]
+        }
+      ]
+    },
+    "consistency": {
+      "status": "inconsistent",
+      "issues": [
+        "Montant declare 12250 EUR contre 3500 EUR sur le devis (facteur 3.50)."
+      ],
+      "details": [
+        {
+          "code": "amount_gap",
+          "severity": "major",
+          "label": "Montant declare 12250 EUR contre 3500 EUR sur le devis (facteur 3.50).",
+          "evidence_ids": [
+            "ev-form-declared-amount",
+            "ev-doc-1-amount"
+          ]
+        }
+      ]
+    }
+  },
+  "letter": "VeriClaim Mutual - Service indemnisation (prototype, donnees synthetiques)\n\nDossier: GEN-S3-05\nPolice: POL-GEN-005\nSinistre declare le: 2026-05-16 (collision)\n\nObjet: dossier en cours d'examen\n\nMadame, Monsieur,\n\nVotre dossier est complet sur le plan administratif mais une verification est necessaire avant toute decision.\nMotif: Le sinistre releve de la garantie collision_damage, mais le dossier presente des contradictions materielles entre les pieces. La clause C-04 impose une revue de fraude: aucun montant n'est calcule et aucune conclusion de couverture n'est rendue.\n\nUn gestionnaire vous contactera si une piece complementaire est necessaire.\n\nPieces et references utilisees:\n- ev-form-incident-type: Le sinistre declare est de type collision.\n- ev-policy-terms: La police POL-GEN-005 couvre collision_damage du 2026-01-01 au 2026-12-31, franchise 500 EUR.\n- ev-form-incident-date: Le sinistre est declare le 2026-05-16.\n- ev-form-declared-amount: Le montant declare par l'assure est de 12250 EUR.\n- ev-doc-1-amount: Le devis estimate.txt indique un montant de 3500 EUR.\n- ev-image-1-lateral: Image damage-lateral.svg: vue lateral, zone portiere avant gauche, gravite moderate (2.1 % de la surface).\n- C-01 (clause du contrat)\n- C-04 (clause du contrat)\n\nCe courrier est produit par un prototype de recherche. Les donnees du dossier sont synthetiques et aucune decision reelle d'assurance n'est prise.\n\nService indemnisation VeriClaim",
+  "steps": [
+    {
+      "name": "form",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "document",
+      "status": "ok",
+      "duration_ms": 0.06,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "image",
+      "status": "ok",
+      "duration_ms": 0.16,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "consistency",
+      "status": "ok",
+      "duration_ms": 0.06,
+      "detail": "statut inconsistent, 1 ecart(s)",
+      "warnings": []
+    },
+    {
+      "name": "contract",
+      "status": "ok",
+      "duration_ms": 0.2,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "fraud",
+      "status": "ok",
+      "duration_ms": 0.04,
+      "detail": "score 0.45 (medium)",
+      "warnings": []
+    },
+    {
+      "name": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "detail": "undetermined / human_review",
+      "warnings": []
+    },
+    {
+      "name": "letter",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "1445 caracteres",
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "schema_errors": [],
+  "duration_ms": 0.55
+}

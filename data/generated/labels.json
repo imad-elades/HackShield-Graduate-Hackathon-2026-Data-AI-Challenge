@@ -1,0 +1,682 @@
+[
+  {
+    "claim_id": "GEN-S1-01",
+    "folder": "data/generated/cases/GEN-S1-01",
+    "scenario": "S1_clean",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S1-02",
+    "folder": "data/generated/cases/GEN-S1-02",
+    "scenario": "S1_clean",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S1-03",
+    "folder": "data/generated/cases/GEN-S1-03",
+    "scenario": "S1_clean",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S1-04",
+    "folder": "data/generated/cases/GEN-S1-04",
+    "scenario": "S1_clean",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S1-05",
+    "folder": "data/generated/cases/GEN-S1-05",
+    "scenario": "S1_clean",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S2-01",
+    "folder": "data/generated/cases/GEN-S2-01",
+    "scenario": "S2_missing_estimate",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S2-02",
+    "folder": "data/generated/cases/GEN-S2-02",
+    "scenario": "S2_missing_estimate",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S2-03",
+    "folder": "data/generated/cases/GEN-S2-03",
+    "scenario": "S2_missing_estimate",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S2-04",
+    "folder": "data/generated/cases/GEN-S2-04",
+    "scenario": "S2_missing_estimate",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S2-05",
+    "folder": "data/generated/cases/GEN-S2-05",
+    "scenario": "S2_missing_estimate",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S3-01",
+    "folder": "data/generated/cases/GEN-S3-01",
+    "scenario": "S3_amount_inflated",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S3-02",
+    "folder": "data/generated/cases/GEN-S3-02",
+    "scenario": "S3_amount_inflated",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S3-03",
+    "folder": "data/generated/cases/GEN-S3-03",
+    "scenario": "S3_amount_inflated",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S3-04",
+    "folder": "data/generated/cases/GEN-S3-04",
+    "scenario": "S3_amount_inflated",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S3-05",
+    "folder": "data/generated/cases/GEN-S3-05",
+    "scenario": "S3_amount_inflated",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S4-01",
+    "folder": "data/generated/cases/GEN-S4-01",
+    "scenario": "S4_estimate_predates",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S4-02",
+    "folder": "data/generated/cases/GEN-S4-02",
+    "scenario": "S4_estimate_predates",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S4-03",
+    "folder": "data/generated/cases/GEN-S4-03",
+    "scenario": "S4_estimate_predates",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S4-04",
+    "folder": "data/generated/cases/GEN-S4-04",
+    "scenario": "S4_estimate_predates",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S4-05",
+    "folder": "data/generated/cases/GEN-S4-05",
+    "scenario": "S4_estimate_predates",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "medium",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S5-01",
+    "folder": "data/generated/cases/GEN-S5-01",
+    "scenario": "S5_excluded_mechanical",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-02"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S5-02",
+    "folder": "data/generated/cases/GEN-S5-02",
+    "scenario": "S5_excluded_mechanical",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-02"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S5-03",
+    "folder": "data/generated/cases/GEN-S5-03",
+    "scenario": "S5_excluded_mechanical",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-02"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S5-04",
+    "folder": "data/generated/cases/GEN-S5-04",
+    "scenario": "S5_excluded_mechanical",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-02"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S5-05",
+    "folder": "data/generated/cases/GEN-S5-05",
+    "scenario": "S5_excluded_mechanical",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-02"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S6-01",
+    "folder": "data/generated/cases/GEN-S6-01",
+    "scenario": "S6_outside_window",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S6-02",
+    "folder": "data/generated/cases/GEN-S6-02",
+    "scenario": "S6_outside_window",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S6-03",
+    "folder": "data/generated/cases/GEN-S6-03",
+    "scenario": "S6_outside_window",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S6-04",
+    "folder": "data/generated/cases/GEN-S6-04",
+    "scenario": "S6_outside_window",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S6-05",
+    "folder": "data/generated/cases/GEN-S6-05",
+    "scenario": "S6_outside_window",
+    "expected": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S7-01",
+    "folder": "data/generated/cases/GEN-S7-01",
+    "scenario": "S7_low_quality_image",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S7-02",
+    "folder": "data/generated/cases/GEN-S7-02",
+    "scenario": "S7_low_quality_image",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S7-03",
+    "folder": "data/generated/cases/GEN-S7-03",
+    "scenario": "S7_low_quality_image",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S7-04",
+    "folder": "data/generated/cases/GEN-S7-04",
+    "scenario": "S7_low_quality_image",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S7-05",
+    "folder": "data/generated/cases/GEN-S7-05",
+    "scenario": "S7_low_quality_image",
+    "expected": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_level": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S8-01",
+    "folder": "data/generated/cases/GEN-S8-01",
+    "scenario": "S8_combined_anomalies",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S8-02",
+    "folder": "data/generated/cases/GEN-S8-02",
+    "scenario": "S8_combined_anomalies",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S8-03",
+    "folder": "data/generated/cases/GEN-S8-03",
+    "scenario": "S8_combined_anomalies",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S8-04",
+    "folder": "data/generated/cases/GEN-S8-04",
+    "scenario": "S8_combined_anomalies",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S8-05",
+    "folder": "data/generated/cases/GEN-S8-05",
+    "scenario": "S8_combined_anomalies",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-01",
+    "folder": "data/generated/cases/GEN-S9-01",
+    "scenario": "S9_duplicate_pair",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-01B",
+    "folder": "data/generated/cases/GEN-S9-01B",
+    "scenario": "S9_duplicate_resubmission",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-02",
+    "folder": "data/generated/cases/GEN-S9-02",
+    "scenario": "S9_duplicate_pair",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-02B",
+    "folder": "data/generated/cases/GEN-S9-02B",
+    "scenario": "S9_duplicate_resubmission",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-03",
+    "folder": "data/generated/cases/GEN-S9-03",
+    "scenario": "S9_duplicate_pair",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-03B",
+    "folder": "data/generated/cases/GEN-S9-03B",
+    "scenario": "S9_duplicate_resubmission",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-04",
+    "folder": "data/generated/cases/GEN-S9-04",
+    "scenario": "S9_duplicate_pair",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-04B",
+    "folder": "data/generated/cases/GEN-S9-04B",
+    "scenario": "S9_duplicate_resubmission",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-05",
+    "folder": "data/generated/cases/GEN-S9-05",
+    "scenario": "S9_duplicate_pair",
+    "expected": {
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_level": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "claim_id": "GEN-S9-05B",
+    "folder": "data/generated/cases/GEN-S9-05B",
+    "scenario": "S9_duplicate_resubmission",
+    "expected": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_level": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "claim_id": "GEN-S9-05",
+  "domain": "auto",
+  "declared_at": "2026-10-14T09:30:00Z",
+  "estimated_amount_eur": 3850,
+  "incident": {
+    "date": "2026-10-13",
+    "type": "collision",
+    "description": "Lateral impact while parking.",
+    "estimated_amount_eur": 3850
+  },
+  "policy": {
+    "policy_id": "POL-GEN-005",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 500,
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31"
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-lateral.svg"
+    },
+    {
+      "type": "pdf",
+      "path": "estimate.txt"
+    }
+  ]
+}

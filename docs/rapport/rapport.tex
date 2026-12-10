@@ -1,0 +1,788 @@
+% Rapport VeriClaim, equipe Super-i (HackShield Graduate Hackathon 2026).
+% Compilation: cd docs/rapport && tectonic -X compile rapport.tex
+% Les adresses des membres vivent dans equipe.tex, non versionne.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=0.9]
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.4cm, top=2.6cm, bottom=2.4cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\DeclareCaptionLabelFormat{frfigure}{Figure~#2}
+\DeclareCaptionLabelFormat{frtable}{Tableau~#2}
+\captionsetup[figure]{labelformat=frfigure, labelsep=colon}
+\captionsetup[table]{labelformat=frtable, labelsep=colon}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{ragged2e}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small VeriClaim, équipe Super-i}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small HackShield Graduate Hackathon 2026, track Data \& IA}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{
+  pdftitle={VeriClaim, prototype de tri et d'arbitrage de sinistres automobiles},
+  pdfauthor={Équipe Super-i},
+}
+
+% Les adresses des membres ne figurent pas dans ce fichier: elles vivent dans
+% equipe.tex, non versionne, ecrit par scripts/make_report_tex.py a partir de
+% vericlaim-team.json. Sans ce fichier, le tableau affiche un texte de renvoi.
+\providecommand{\emailI}{à compléter}
+\providecommand{\emailII}{à compléter}
+\newcommand{\email}[1]{\csname email#1\endcsname}
+\IfFileExists{equipe.tex}{\input{equipe.tex}}{}
+
+\begin{document}
+
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\centering
+\vspace*{2.2cm}
+{\Huge\bfseries VeriClaim\par}
+\vspace{0.4cm}
+{\Large Prototype de tri et d'arbitrage de sinistres automobiles\par}
+\vspace{1.6cm}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{12.4cm}@{}}
+\toprule
+\textbf{Équipe} & Super-i \\
+\textbf{Hackathon} & HackShield Graduate Hackathon 2026, track Data \& IA \\
+\textbf{Périmètre} & Sinistres automobiles, chaîne multimodale, arbitre aveugle \\
+\textbf{Dépôt} & branche BRANCH\_Super-i, fork du dépôt de départ \\
+\textbf{Date} & 10 décembre 2026 \\
+\bottomrule
+\end{tabular}
+\vspace{1.4cm}
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{7.5cm}@{}}
+\toprule
+\textbf{Nom} & \textbf{Email} & \textbf{Rôle} \\
+\midrule
+Imad El Ades & \texttt{\emailI} & conception, développement, évaluation \\
+Salah Atamane & \texttt{\emailII} & contribution à l'équipe \\
+\bottomrule
+\end{tabular}
+\vspace{0.4cm}
+
+{\small Nom d'équipe utilisé pour l'inscription : Super-i.\par}
+\vfill
+{\small Ce rapport décrit le prototype, les choix techniques, le protocole d'évaluation et les résultats mesurés. Les chiffres sont produits par scripts/evaluate.py et repris automatiquement dans ce document à partir de results/metrics.json.\par}
+\vspace{1cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\clearpage
+
+\section*{1. Résumé}
+\addcontentsline{toc}{section}{1. Résumé}
+
+VeriClaim reçoit un dossier de sinistre automobile (formulaire, images de dommage, devis de réparation) et produit une décision de couverture, un score de risque de fraude et un projet de lettre. Chaque affirmation de la décision cite un identifiant de preuve existant dans l'EvidenceStore ou une clause du contrat.
+
+Le prototype est entièrement déterministe: aucun modèle de langage n'intervient dans la décision, aucune clé API n'est nécessaire. Ce choix est délibéré. Il rend chaque sortie reproductible, permet de mesurer les erreurs étape par étape, et évite qu'une formulation de contrat inhabituelle fasse halluciner une clause.
+
+Sur les quatre dossiers officiels, les quatre décisions et les quatre routages attendus sont obtenus, avec 98 \% de confiance moyenne sur le dossier accepté. Sur les 50 dossiers générés, l'exactitude des décisions et du routage atteint 100 \% et 100 \%, les 7 perturbations sont gérées comme prévu et 90 variantes sur 90 conservent la même décision sous paraphrase ou bruit numérique. Le traitement d'un dossier prend 1.4 ms en moyenne.
+
+Une démonstration vidéo de 55 secondes accompagné ce rapport (docs/DEMO\_vericlaim.mp4). Elle montre le dossier CLM-SYN-001 de bout en bout et n'affiche que des lignes capturées lors d'une exécution réelle, pas une maquette.
+
+Ces chiffres mesurent une conformité au cahier des charges, pas une exactitude métier sur des dossiers réels: les étiquettes du jeu généré ont été écrites à partir de la même spécification que le prototype. La section 8 détaillé cette limite et les ablations montrent, elles, ce que chaque brique apporte réellement.
+
+\section*{2. Équipe}
+\addcontentsline{toc}{section}{2. Équipe}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.238\linewidth}>{\raggedright\arraybackslash}p{0.318\linewidth}>{\raggedright\arraybackslash}p{0.344\linewidth}}
+\toprule
+\textbf{Nom} & \textbf{Email} & \textbf{Rôle} \\
+\midrule
+Imad El Ades & \email{I} & conception, développement, évaluation \\
+Salah Atamane & \email{II} & contribution à l'équipe \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small Nom d'équipe utilisé pour l'inscription: Super-i.}
+
+\section*{3. Problème traité et périmètre}
+\addcontentsline{toc}{section}{3. Problème traité et périmètre}
+
+Le traitement d'un sinistre automobile demande de croiser un formulaire, des photos de dommage et un devis de réparation, puis de vérifier la cohérence de l'ensemble avec le contrat. Deux erreurs coûtent cher: accepter un dossier incohérent, et refuser un dossier légitime parce qu'une pièce manque. Un prototype utile doit donc produire une décision lisible, dire sur quoi elle repose, et savoir s'arrêter pour laisser un humain trancher.
+
+Périmètre retenu: automobile uniquement, trois modalités (formulaire, image, document) plus le contrat. Nous avons préféré une chaîne complète et mesurée à une couverture superficielle de tous les types de sinistres. La modalité audio prévue par la fiche projet n'est pas traitée dans cette version.
+
+Niveau d'ambition: intermédiaire à avancé au sens de BRIEF.md. Deux modalités au minimum sont réunies dans un schéma commun, le contrat est interrogé avec citations vérifiées, le score de fraude est explicable, l'arbitre est aveugle aux pièces brutes, un portail de revue en ligne de commande et un tableau de bord d'évaluation sont fournis.
+
+\section*{4. Architecture et workflow}
+\addcontentsline{toc}{section}{4. Architecture et workflow}
+\begin{lstlisting}
+dossier entrant (formulaire + images + devis)
+        |
+   ingestion et validation ................ invalid_input
+        |
+   specialistes : formulaire | document | image
+        |                     low_quality, extraction_failed
+        v
+   EvidenceStore (contrat JSON contracts/evidence-store.schema.json)
+        |
+   auditeur de coherence .................. ambigu / incoherent
+        |
+   raisonneur de contrat (BM25 + regles de garantie)
+        |
+   agregateur de fraude (signaux ponderes)
+        |
+   arbitre aveugle (ne lit que le store) .. citation_invalid
+        |
+   decision + lettre de sortie
+\end{lstlisting}
+
+Le coordinateur est du code. Il fixe l'ordre des étapes, les reprises et les états d'erreur; aucun modèle ne décide dynamiquement quels contrôles lancer. Un spécialiste qui échoue n'interrompt pas la chaîne: l'erreur est enregistrée dans le journal d'exécution, le dossier continue avec les preuves disponibles, et l'arbitre voit explicitement la lacune.
+
+\subsection*{4.1 Frontière EvidenceStore}
+\addcontentsline{toc}{subsection}{4.1 Frontière EvidenceStore}
+
+Les spécialistes lisent les pièces de leur rôle et écrivent des preuves structurées. L'arbitre ne reçoit que le contenu valide du store: ni chemin de fichier, ni pièce brute. Le test test\_arbiter\_runs\_without\_raw\_files rend le dossier de données illisible avant l'arbitrage et vérifie que la décision est identique. Le store est valide à chaque exécution contre le contrat JSON fourni par l'organisateur, avec un validateur écrit pour les mots-clés réellement utilisés par ce contrat.
+
+\needspace{29\baselineskip}
+\subsection*{4.2 États d'erreur}
+\addcontentsline{toc}{subsection}{4.2 États d'erreur}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.191\linewidth}>{\raggedright\arraybackslash}p{0.381\linewidth}>{\raggedright\arraybackslash}p{0.328\linewidth}}
+\toprule
+\textbf{état} & \textbf{quand} & \textbf{conséquence} \\
+\midrule
+invalid\_\allowbreak{}input & dossier incomplet, type de pièce non supporté, police absente & arrêt avant traitement, message explicite \\
+low\_\allowbreak{}quality & image illisible, floue ou de résolution insuffisante, PDF sans texte & pièce écartée, dossier dégradé, revue humaine \\
+extraction\_\allowbreak{}failed & montant ou date non trouvés dans un devis & preuve partielle, lacune consignée \\
+citation\_\allowbreak{}invalid & citation inventée, ou décision qui perd son appui après reprise & sortie rejetée, revue humaine \\
+needs\_\allowbreak{}human\_\allowbreak{}review & couverture indéterminée, risque élevé, confiance insuffisante & routage vers la revue \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{5. Données et sources}
+\addcontentsline{toc}{section}{5. Données et sources}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.212\linewidth}}
+\toprule
+\textbf{jeu} & \textbf{contenu} & \textbf{usage} & \textbf{source} \\
+\midrule
+data/\allowbreak{}synthetic-dataset & 4 dossiers, polices, contrat synthétique, étiquettes & développement et démonstration & dépôt de départ \\
+data/\allowbreak{}sample-claim & 1 dossier complet (3 images SVG, 1 devis) & démonstration unitaire et tests & dépôt de départ \\
+data/\allowbreak{}generated & 50 dossiers, 9 scénarios, étiquettes écrites à la main & évaluation séparée & scripts/\allowbreak{}generate\_\allowbreak{}cases.\allowbreak{}py, graine 20261209 \\
+VehiDE & 13 945 photos annotées & non utilisé & licence et volume non compatibles avec le temps disponible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Aucune donnée personnelle n'est utilisée. Tous les dossiers sont synthétiques. Le dépôt ne contient ni clé, ni jeton, ni donnée client. VehiDE reste le jeu prévu pour un détecteur de dommages entraîné: l'interface de l'agent image prévoit un backend détecteur, non livre ici faute de temps de calcul et d'un accès au jeu pendant le hackathon.
+
+\section*{6. Modèles, algorithmes et technologies}
+\addcontentsline{toc}{section}{6. Modèles, algorithmes et technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.132\linewidth}>{\raggedright\arraybackslash}p{0.397\linewidth}>{\raggedright\arraybackslash}p{0.371\linewidth}}
+\toprule
+\textbf{brique} & \textbf{technique} & \textbf{pourquoi ce choix} \\
+\midrule
+ingestion & validation par dataclasses, classification du type de sinistre par règles lexicales & vérifiable, aucune donnée d'entraînement \\
+documents & expressions régulières sur le texte du devis (montant total, date, zone, référence) & le format des devis est stable; chaque valeur pointe sa ligne source \\
+images & segmentation couleur et surface relative pour la gravité; variance des contours pour la netteté & déterministe, s'exécute en moins d'une milliseconde \\
+contrat & BM25 sur les sections, matrice de garantie explicite, validation des citations & cinq clauses: la recherche lexicale suffit et reste auditable \\
+fraude & somme pondérée de signaux, chacun rattaché à des preuves & score décomposable, seuils affiches, aucune accusation automatique \\
+arbitre & règles de décision sur le store, contrôle de soutien et de citation & sortie reproductible, rejet explicite si la sortie n'est pas soutenue \\
+interface & argparse, http.\allowbreak{}server & aucune dépendance, démonstration locale en une commande \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{6.1 Ce qui est déterministe, ce qui est probabiliste}
+\addcontentsline{toc}{subsection}{6.1 Ce qui est déterministe, ce qui est probabiliste}
+
+Tout le chemin de décision est déterministe. Il n'y a ni modèle de langage, ni classifieur entraîné, ni échantillonnage: deux exécutions du même dossier donnent la même sortie. Les seuls éléments d'incertitude sont les confiances attachées aux preuves, qui traduisent la qualité de la source (une valeur déclarée vaut 1,0, une valeur extraite d'un devis 0,99, une lecture d'image entre 0,3 et 0,9 selon la netteté et la présence de libellés). Ces confiances sont des règles écrites, pas des probabilités calibrées, et nous les présentons comme telles.
+
+\needspace{33\baselineskip}
+\subsection*{6.2 Score de fraude}
+\addcontentsline{toc}{subsection}{6.2 Score de fraude}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.291\linewidth}>{\raggedright\arraybackslash}p{0.106\linewidth}>{\raggedright\arraybackslash}p{0.503\linewidth}}
+\toprule
+\textbf{signal} & \textbf{poids} & \textbf{déclencheur} \\
+\midrule
+amount\_\allowbreak{}gap\_\allowbreak{}major & 0,45 & montant déclaré au moins le double du devis \\
+amount\_\allowbreak{}gap\_\allowbreak{}minor & 0,10 & écart entre 20 \% et 100 \% \\
+estimate\_\allowbreak{}before\_\allowbreak{}incident & 0,45 & devis date avant le sinistre \\
+déclaration\_\allowbreak{}before\_\allowbreak{}incident & 0,40 & déclaration enregistrée avant le sinistre \\
+severity\_\allowbreak{}mismatch & 0,25 & gravité annoncée incompatible avec l'image \\
+duplicate\_\allowbreak{}claim & 0,45 & même police, même date, même montant déjà traité \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le score est la somme des poids, plafonnée à 1. Bandes: moins de 0,35 risque faible, de 0,35 à 0,70 risque moyen, 0,70 et plus risque élevé. Un écart matériel isolé place le dossier en revue humaine; deux écarts matériels déclenchent la revue fraude. Le score n'est calculé que si le dossier entre dans le périmètre d'une indemnisation: un refus pour exclusion de garantie n'est pas note, ses anomalies restent consignées dans le rapport de cohérence. Ce point est discuté en section 10.3.
+
+\section*{7. Modifications apportées au projet de départ}
+\addcontentsline{toc}{section}{7. Modifications apportées au projet de départ}
+
+Les fichiers du kit de départ sont conserves sans modification de fond. Le prototype est ajouté à côté, ce qui permet à l'organisateur de comparer ligne à ligne.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.339\linewidth}>{\raggedright\arraybackslash}p{0.561\linewidth}}
+\toprule
+\textbf{fichier ajouté} & \textbf{rôle} \\
+\midrule
+vericlaim/\allowbreak{} & paquet complet: ingestion, agents, contrôles, contrat, fraude, arbitre, lettre, orchestrateur, CLI, API \\
+contracts/\allowbreak{}évidence-store.\allowbreak{}schéma.\allowbreak{}json & inchangé, chargé à l'exécution et appliqué \\
+tests/\allowbreak{}test\_\allowbreak{}pipeline.\allowbreak{}py & 23 tests: cas officiels, traçabilité, ingestion, cohérence, contrat, schéma, CLI \\
+scripts/\allowbreak{}generate\_\allowbreak{}cases.\allowbreak{}py & jeu d'évaluation de 50 dossiers avec étiquettes \\
+scripts/\allowbreak{}evaluate.\allowbreak{}py & mesures, perturbations, ablations, stabilité, figures, tableau de bord \\
+scripts/\allowbreak{}make\_\allowbreak{}report.\allowbreak{}py & ce rapport, produit à partir des mesures \\
+SOLUTION.\allowbreak{}md & installation, lancement, organisation du code \\
+results/\allowbreak{} & sorties des dossiers officiels, du jeu généré, métriques et tableau de bord \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deux écarts volontaires par rapport au kit: l'auditeur de cohérence tourne avant le raisonneur de contrat, car la clause C-04 exige de citer les contradictions constatées; et les libellés de garantie sont normalisés à l'ingestion, le dossier de démonstration exprimant la garantie en clair alors que les polices du jeu de données utilisent des codes.
+
+Fichiers du kit retouches, et rien d'autre: README.md reçoit un en-tête d'équipe et des renvois vers SOLUTION.md et les résultats; SUBMISSION.md reçoit une section de rendu propre à l'équipe, la checklist d'origine restant en place; .gitignore reçoit les motifs des artefacts locaux. BRIEF.md, ARCHITECTURE.md, ÉVALUATION.md, EVALUATOR\_GUIDE.md, RESULTS\_EXPECTATIONS.md, COLLABORATION.md, DATASETS.md, contracts/, data/sample-claim/ et data/synthetic-dataset/ sont utilisés tels quels, sans modification. Le dossier de démonstration et les quatre dossiers officiels sont donc évalués sur les fichiers exacts fournis par l'organisateur.
+
+\section*{8. Protocole expérimental}
+\addcontentsline{toc}{section}{8. Protocole expérimental}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.185\linewidth}>{\raggedright\arraybackslash}p{0.106\linewidth}>{\raggedright\arraybackslash}p{0.609\linewidth}}
+\toprule
+\textbf{expérience} & \textbf{volume} & \textbf{objet} \\
+\midrule
+dossiers officiels & 4 & vérification du comportement attendu par le guide d'évaluation \\
+jeu généré & 50 & décisions et routages sur des dossiers non utilisés pendant le développement \\
+perturbations & 7 & pièce retirée, image illisible, devis antérieur, type non supporté, police absente, citation inventée, décision non soutenue \\
+stabilité & 90 & même dossier avec description paraphrasée ou valeurs légèrement modifiées \\
+ablations & 2 & retrait d'une brique pour mesurer sa contribution \\
+tests automatisés & 21 & régression à chaque modification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{8.1 Ce que ces mesures prouvent, et ce qu'elles ne prouvent pas}
+\addcontentsline{toc}{subsection}{8.1 Ce que ces mesures prouvent, et ce qu'elles ne prouvent pas}
+
+Les quatre dossiers officiels ont servi au développement: leurs étiquettes sont visibles et nous les avons regardées. Les scores obtenus dessus ne sont donc pas une mesure de généralisation. Le jeu généré à été construit après, avec une graine fixe, et ses étiquettes écrites scénario par scénario à partir du cahier des charges, sans exécuter le prototype pour les produire. Mais ces étiquettes viennent de la même spécification que le code: un score de 100 \% mesure une conformité aux règles, pas une exactitude métier. Sur des dossiers réels, la segmentation couleur, les seuils de montant et l'extraction par motifs produiraient des erreurs que ce jeu ne peut pas révéler.
+
+Les expériences qui apportent une information réelle sont donc les perturbations, les ablations et la stabilité: elles montrent comment le système se comporte quand l'entrée s'écarte du cas prévu, et ce que chaque brique change dans la sortie.
+
+\section*{9. Résultats}
+\addcontentsline{toc}{section}{9. Résultats}
+
+\needspace{15\baselineskip}
+\subsection*{9.1 Dossiers officiels}
+\addcontentsline{toc}{subsection}{9.1 Dossiers officiels}
+
+Les quatre dossiers officiels du kit passent sur la chaîne complète, sans correction: la décision, la route et les citations requises sont celles que le kit attend.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.159\linewidth}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}}
+\toprule
+\textbf{dossier} & \textbf{attendu} & \textbf{obtenu} & \textbf{fraude} & \textbf{citations requises} \\
+\midrule
+CLM-SYN-001 & covered /\allowbreak{} automatic & covered /\allowbreak{} automatic & 0,00 (low) & C-01, C-05 \\
+CLM-SYN-002 & undetermined /\allowbreak{} human\_\allowbreak{}review & undetermined /\allowbreak{} human\_\allowbreak{}review & 0,00 (unknown) & C-03 \\
+CLM-SYN-003 & undetermined /\allowbreak{} fraud\_\allowbreak{}review & undetermined /\allowbreak{} fraud\_\allowbreak{}review & 1,00 (high) & C-01, C-04 \\
+CLM-SYN-004 & not\_\allowbreak{}covered /\allowbreak{} automatic & not\_\allowbreak{}covered /\allowbreak{} automatic & 0,00 (low) & C-02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\needspace{21\baselineskip}
+\subsection*{9.2 Jeu généré}
+\addcontentsline{toc}{subsection}{9.2 Jeu généré}
+
+Les 50 dossiers du jeu généré couvrent les scénarios du cahier des charges; chaque ligne du tableau donne l'exactitude sur cinq dossiers.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.371\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}}
+\toprule
+\textbf{scénario} & \textbf{dossiers} & \textbf{décision} & \textbf{routage} & \textbf{fraude} \\
+\midrule
+dossier propre & 5 & 100 \% & 100 \% & 100 \% \\
+devis absent & 5 & 100 \% & 100 \% & 100 \% \\
+montant gonflé & 5 & 100 \% & 100 \% & 100 \% \\
+devis antérieur au sinistre & 5 & 100 \% & 100 \% & 100 \% \\
+panne mécanique exclue & 5 & 100 \% & 100 \% & 100 \% \\
+hors période de police & 5 & 100 \% & 100 \% & 100 \% \\
+image inutilisable & 5 & 100 \% & 100 \% & 100 \% \\
+anomalies combinées & 5 & 100 \% & 100 \% & 100 \% \\
+premier envoi & 5 & 100 \% & 100 \% & 100 \% \\
+résoumission & 5 & 100 \% & 100 \% & 100 \% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Total: 50 dossiers, exactitude des décisions 100 \%, du routage 100 \%, du niveau de fraude 100 \%, citations valides 100 \%, clauses requises présentes 100 \%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/confusion-routage.png}
+\caption{Matrice de confusion du routage sur le jeu généré.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/scores-fraude.png}
+\caption{Distribution des scores de fraude par scénario, seuils de revue affichés.}
+\end{figure}
+
+\needspace{18\baselineskip}
+\subsection*{9.3 Perturbations}
+\addcontentsline{toc}{subsection}{9.3 Perturbations}
+
+Sept perturbations sont injectees une par une dans un dossier conforme. Le tableau donne ce que la chaîne doit faire face à chacune, et ce qu'elle fait.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.344\linewidth}>{\raggedright\arraybackslash}p{0.344\linewidth}}
+\toprule
+\textbf{perturbation} & \textbf{attendu} & \textbf{résultat} \\
+\midrule
+P1 pièce retirée & undetermined + revue humaine, clause C-03 & OK (undetermined/\allowbreak{}human\_\allowbreak{}review) \\
+P2 image illisible & état low\_\allowbreak{}quality enregistré, décision dégradée, chaîne non interrompue & OK (états=['low\_\allowbreak{}quality'] route=human\_\allowbreak{}review) \\
+P3 devis antérieur & signal estimate\_\allowbreak{}before\_\allowbreak{}incident et revue humaine & OK (signaux=['estimate\_\allowbreak{}before\_\allowbreak{}incident'] route=human\_\allowbreak{}review) \\
+P4 type non supporté & invalid\_\allowbreak{}input à l'ingestion & OK (invalid\_\allowbreak{}input) \\
+P5 police absente & invalid\_\allowbreak{}input à l'ingestion & OK (invalid\_\allowbreak{}input) \\
+P6 citation inventée & citation inventée retirée, décision rendue sans erreur & OK (citations=8 route=automatic erreurs=0) \\
+P7 décision non soutenue & état citation\_\allowbreak{}invalid, sortie rejetée, revue humaine & OK (états=['citation\_\allowbreak{}invalid'] route=human\_\allowbreak{}review) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\needspace{13\baselineskip}
+\subsection*{9.4 Ablations}
+\addcontentsline{toc}{subsection}{9.4 Ablations}
+
+Deux briques sont retirees à tour de rôle sur les 50 dossiers du jeu généré, pour mesurer ce que chacune change dans le routage.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}>{\raggedright\arraybackslash}p{0.529\linewidth}}
+\toprule
+\textbf{brique retirée} & \textbf{routages modifiés} & \textbf{exemple} \\
+\midrule
+sans agent image & 15/\allowbreak{}50 & GEN-S1-01: covered/\allowbreak{}automatic -> undetermined/\allowbreak{}human\_\allowbreak{}review \\
+sans auditeur cohérence & 20/\allowbreak{}50 & GEN-S3-01: undetermined/\allowbreak{}human\_\allowbreak{}review -> covered/\allowbreak{}automatic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Retirer l'agent image fait basculer 15 dossiers sur 50 en revue humaine: sans image exploitable, le système refuse de conclure, ce qui est le comportement attendu. Retirer l'auditeur de cohérence fait passer 20 dossiers en acceptation automatique alors qu'ils présentent des contradictions: c'est la brique qui empêche le plus d'erreurs coûteuses.
+
+\subsection*{9.5 Stabilité}
+\addcontentsline{toc}{subsection}{9.5 Stabilité}
+
+90 variantes sur 90 conservent la même décision et le même routage quand la description du sinistre est paraphrasée ou quand le montant varie de 2 \% et la date du devis d'un jour (100 \%). Les descriptions paraphrasées conservent le vocabulaire décisif (type de sinistre, zone, gravité) mais changent la formulation.
+
+\needspace{19\baselineskip}
+\subsection*{9.6 Exploitation}
+\addcontentsline{toc}{subsection}{9.6 Exploitation}
+
+Le temps est mesure étape par étape, sur le même dossier, sans appel réseau.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.540\linewidth}>{\raggedright\arraybackslash}p{0.360\linewidth}}
+\toprule
+\textbf{étape} & \textbf{temps moyen (ms)} \\
+\midrule
+form & 0,014 \\
+document & 0,058 \\
+image & 0,691 \\
+consistency & 0,060 \\
+contract & 0,199 \\
+fraud & 0,024 \\
+arbiter & 0,025 \\
+letter & 0,010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Latence par dossier: moyenne 1,45 ms, médiane 0,91 ms, p95 1,06 ms, maximum 30,81 ms sur le premier dossier d'un lot (chargement à froid). Erreurs observées sur le jeu généré: low\_quality (5 dossiers). Aucun appel réseau n'est effectué pendant le traitement.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/latence-etapes.png}
+\caption{Temps moyen par étape. L'agent image domine, la chaîne complète reste sous 2 ms.}
+\end{figure}
+
+\section*{10. Exemples: prédictions correctes, erreurs, faux positifs}
+\addcontentsline{toc}{section}{10. Exemples: prédictions correctes, erreurs, faux positifs}
+
+\subsection*{10.1 Dossier accepté, CLM-SYN-001}
+\addcontentsline{toc}{subsection}{10.1 Dossier accepté, CLM-SYN-001}
+
+Collision latérale déclarée le 17 novembre 2026, devis de 1\,850 EUR, franchise de 300 EUR. L'image montre une zone marquée sur la portière avant gauche, cohérente avec la description. Le montant du devis égale le montant déclaré, le devis est daté du lendemain du sinistre. Aucun signal de fraude. Décision: couverture, routage automatique, montant éligible 1\,550 EUR.
+
+{\small Citations produites: ev-form-incident-type, ev-policy-terms, ev-form-incident-date, ev-form-declared-amount, ev-doc-1-amount, ev-image-1-latéral, C-01, C-05. Chacune est vérifiée contre le store et le contrat avant émission de la décision.}
+
+\subsection*{10.2 Dossier incohérent, CLM-SYN-003}
+\addcontentsline{toc}{subsection}{10.2 Dossier incohérent, CLM-SYN-003}
+
+Même type de sinistre, mais montant déclaré de 9\,800 EUR contre 1\,850 EUR sur le devis, et un devis daté du 18 novembre pour un sinistre du 25 novembre. Trois signaux se cumulent: écart de montant, devis antérieur au sinistre, gravité annoncée supérieure à celle observée sur l'image. Score 1,00, niveau élevé, routage en revue fraude, aucune conclusion de couverture et aucun montant calculé. Le système n'accuse pas: il transmet avec les preuves.
+
+\subsection*{10.3 Faux négatif connu: le refus pour exclusion, CLM-SYN-004}
+\addcontentsline{toc}{subsection}{10.3 Faux négatif connu: le refus pour exclusion, CLM-SYN-004}
+
+Le dossier 004 est une panne mécanique exclue de la garantie collision. Le devis fourni est cependant date avant le sinistre et décrit une zone de carrosserie, ce qui devrait attirer l'attention. Le système le consigne dans le rapport de cohérence mais ne calcule pas de score de fraude, parce qu'aucune indemnisation n'est en jeu, et route en automatique puisque l'exclusion est tranchée. C'est un choix délibéré, défendable sur le plan du paiement, mais il laisse passer une déclaration douteuse sans revue. La correction envisagée est de router en revue tout refus qui porte des anomalies documentaires, au prix d'un volume de revue plus élevé.
+
+\subsection*{10.4 Limite de l'agent image}
+\addcontentsline{toc}{subsection}{10.4 Limite de l'agent image}
+
+La segmentation couleur detecte une zone marquée en rouge, ce qui correspond aux illustrations du jeu synthétique. Sur une photographie réelle de dommage, sans marquage couleur, l'agent conclura à l'absence de dommage et le dossier partira en revue humaine. C'est une erreur de couverture, pas une erreur dangereuse, mais elle montre que la modalité image n'est pas au niveau d'un détecteur entraîné. Le remplacement du backend est isolé dans vericlaim/agents/image\_agent.py.
+
+\subsection*{10.5 Faux positifs: ce qui est mesuré, ce qui ne l'est pas}
+\addcontentsline{toc}{subsection}{10.5 Faux positifs: ce qui est mesuré, ce qui ne l'est pas}
+
+Un faux positif, ici, veut dire deux choses: accepter automatiquement un dossier qui ne devait pas l'être, ou signaler une fraude sur un dossier sain. Sur les 54 dossiers évalués (4 officiels et 50 générés), le prototype n'en produit aucun: aucune acceptation automatique erronée, et les seuls dossiers envoyés en revue fraude sont ceux qui portent les anomalies correspondantes. Sur le portefeuille de 100 dossiers: 0 acceptation automatique erronée, 20 \% des dossiers en revue humaine, et ce sont exactement les 20 dossiers problématiques, donc aucune revue inutile dans cet échantillon. La chaîne naïve, sur le même portefeuille, produit l'inverse: 20 acceptations automatiques à tort, 120 660 EUR payés à tort, et 0 citation vérifiable sur 400.
+
+{\small Ces zéros ne prouvent pas l'absence de faux positifs sur des dossiers réels: les étiquettes du jeu généré ont été écrites depuis la même spécification que le prototype, et un dossier réel apporte des cas que ce jeu ne contient pas. Ce qui est solide, c'est le sens de l'erreur restante: le seul échec observé (section 10.3) est un faux négatif sur un refus, c'est-à-dire une déclaration douteuse non signalée, jamais un paiement effectué à tort.}
+
+\clearpage
+\needspace{42\baselineskip}
+\subsection*{10.6 Détecteur d'images pré-entraîné: ce qu'il apporte, ce qu'il ne remplace pas}
+\addcontentsline{toc}{subsection}{10.6 Détecteur d'images pré-entraîné: ce qu'il apporte, ce qu'il ne remplace pas}
+
+Le prototype livre par défaut ne voit que ce qui est marqué en couleur. Un second backend, livre en option et éteint par défaut, s'appuie sur un détecteur pré-entraîné public: YOLOv11n ajuste sur 6 900 images annotées, 14 classes de dommages (pare-chocs avant et arrière, capot, coffre, portière, aile, phare, feu arrière, pare-brise, rétroviseur, marchepied, toit). Les poids font 5,5 Mo, sont sous licence Apache 2.0 et ne sont pas commités dans le dépôt: scripts/fetch\_detector.py les téléchargé à la demande. La bibliothèque qui les exécute, ultralytics, est en AGPL-3.0, donc dépendance optionnelle, jamais importée quand le détecteur est éteint.
+
+Pourquoi pas un modèle entraîné ici: VehiDE n'est distribué que sur Kaggle (2,35 Go, 13 945 images) et l'API de téléchargement répond 404 sans identifiants, vérifié le 10 décembre. La machine de développement n'a ni GPU ni plus d'un cœur, un entraînement sur 14 000 images y prendrait des jours. Le détecteur est donc un signal d'appui emprunté à un modèle public, et cela est écrit tel quel plutôt que présente comme un modèle maison.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.480\linewidth}>{\raggedright\arraybackslash}p{0.420\linewidth}}
+\toprule
+\textbf{mesure} & \textbf{valeur} \\
+\midrule
+photos annotées à la main & 18 (6 avec dommage, 12 sans) \\
+vrais positifs /\allowbreak{} faux négatifs & 4 /\allowbreak{} 2 \\
+faux positifs /\allowbreak{} vrais négatifs & 2 /\allowbreak{} 10 \\
+précision & 0,67 \\
+rappel & 0,67 \\
+spécificité & 0,83 \\
+taux de faux positifs sur voitures saines & 0,17 \\
+temps par image, moyenne & 190 ms sur un cœur \\
+part des photos envoyées en revue par le garde-fou & 60 \% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small Protocole: 18 photos réelles issues d'un jeu public, étiquetées une par une à l'œil (dommage visible ou non), deux photos sans véhicule exclues, seuil de confiance 0.5. Les photos ne sont pas livrées avec le dépôt: data/vision-eval/labels.csv contient l'URL et l'étiquette de chacune, scripts/evaluate\_vision.py refait la mesure. Une précision de 0,67 sur 18 photos ne vaut pas une validation métier, elle donne un ordre de grandeur et un sens de l'erreur.}
+
+Le cas qui justifié la prudence est un faux positif à confiance élevée: sur une Toyota impeccable, le modèle annonce un enfoncement de capot à 0,81. Sur un pare-chocs réellement abîmé, il donne une détection juste à 0,81. Un score élevé ne vaut donc pas preuve.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/detector-faux-positif.jpg}
+\caption{Faux positif: capot annoncé enfoncé à 0,81 sur une voiture sans dommage visible.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/detector-vrai-positif.jpg}
+\caption{Vrai positif: pare-chocs avant abîmé, détecté à 0,81.}
+\end{figure}
+
+Ce qui garde la décision déterministe: le détecteur n'ajouté qu'une preuve ev-image-<n>-detector et, quand il est en désaccord avec la segmentation (il voit un dommage que la couleur ne voit pas, ou l'inverse, ou une autre zone), un drapeau qui route le dossier vers la revue humaine. Il ne peut jamais produire une approbation automatique. Mesure: sur les 54 dossiers évalués (4 officiels et 50 générés), détecteur allumé et éteint donnent 0 décision différente. Le détecteur ne peut donc pas changer une décision, seulement ajouter une preuve et un drapeau.
+
+\section*{11. Détection de fraude}
+\addcontentsline{toc}{section}{11. Détection de fraude}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.265\linewidth}>{\raggedright\arraybackslash}p{0.318\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}}
+\toprule
+\textbf{signal} & \textbf{scénario de test} & \textbf{dossiers} & \textbf{détecté} \\
+\midrule
+amount\_\allowbreak{}gap & montant gonflé & 5 & 5/\allowbreak{}5 \\
+estimate\_\allowbreak{}before\_\allowbreak{}incident & devis antérieur au sinistre & 5 & 5/\allowbreak{}5 \\
+severity\_\allowbreak{}mismatch & anomalies combinées & 5 & 5/\allowbreak{}5 \\
+duplicate\_\allowbreak{}claim & résoumission & 5 & 5/\allowbreak{}5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chaque anomalie injectée est détectée (amount\_gap 100 \%, estimate\_before\_incident 100 \%, severity\_mismatch 100 \%, duplicate\_claim 100 \%). Sur les 20 dossiers sains, aucun signal n'est levé: taux de faux positif 0 \%. Cette mesure porte sur des dossiers dont les pièces sont propres; un devis réel bruité ferait apparaître des écarts de montant faibles, ceux qui pèsent 0.10.
+
+Le score n'est jamais présente comme une preuve de fraude. Une sortie de type décision=fraude n'existe pas: le système produit une couverture et un niveau de risque, et le refus pour fraude reste une décision humaine. Les signaux citent tous les preuves qui les fondent, ce qui permet à un gestionnaire de refaire le raisonnement.
+
+\section*{12. Précision des décisions et taux de revue humaine}
+\addcontentsline{toc}{section}{12. Précision des décisions et taux de revue humaine}
+
+Sur le jeu généré, 60 \% des dossiers partent en revue humaine. Ce chiffre élevé vient de la composition du jeu: six scénarios sur neuf sont volontairement dégradés, alors qu'un flux réel est majoritairement sain. Le taux de revue n'est donc pas une propriété du système seul, il suit la part d'anomalies du portefeuille. Ce qui est mesurable et utile, c'est la règle de routage: couverture indéterminée, pièce indispensable absente, incohérence matérielle, risque moyen ou élevé.
+
+La règle est volontairement conservatrice. Un dossier accepté automatiquement ne peut pas contenir de contradiction matérielle détectée ni de pièce manquante: le système préfère une revue inutile à un paiement contesté.
+
+\section*{13. Comparaison avec une chaîne naïve}
+\addcontentsline{toc}{section}{13. Comparaison avec une chaîne naïve}
+
+Pour situer le prototype, nous avons écrit une seconde chaîne qui traité les mêmes dossiers avec la discipline retirée: pas d'EvidenceStore, pas de validateur de citation, pas d'arbitre aveugle, pas d'auditeur de cohérence, pas de score de fraude. Elle lit directement les pièces et répond en un passage, ce qui est le schéma des solutions ou un modèle de langage reçoit le dossier et rend une décision. Il faut être précis sur ce que cela mesure: ce n'est pas l'évaluation d'un système concurrent, c'est la même tâche avec nos garde-fous en moins, ce qui chiffre ce que ces garde-fous empêchent.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.116\linewidth}>{\raggedright\arraybackslash}p{0.201\linewidth}>{\raggedright\arraybackslash}p{0.191\linewidth}>{\raggedright\arraybackslash}p{0.169\linewidth}}
+\toprule
+\textbf{jeu} & \textbf{dossiers} & \textbf{décisions correctes (complète)} & \textbf{décisions correctes (naïve)} & \textbf{revue humaine (complète)} \\
+\midrule
+dossiers officiels & 4 & 100 \% & 50 \% & 50 \% \\
+jeu généré & 50 & 100 \% & 30 \% & 60 \% \\
+portefeuille construit & 100 & 100 \% & 80 \% & 20 \% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sur le portefeuille de 100 dossiers, la chaîne naïve produit 400 références dont 0 vérifiables: des noms de fichiers et des numéros de clause en langage libre, qu'aucun contrôle ne peut rattacher à une preuve. La chaîne complète produit 775 citations, dont 0 invalides, parce qu'elles sont validées avant émission.
+
+Sur le même portefeuille, la chaîne naïve accepte automatiquement 20 dossiers qui ne devaient pas l'être (devis absent, image inutilisable, sinistre hors période de police, montant sans rapport avec le devis) et paie 120\,660 EUR à tort. La chaîne complète n'en accepte aucun et place ces dossiers en revue.
+
+Les perturbations sont le troisième écart. La chaîne naïve n'a pas d'état d'erreur: une pièce illisible est ignorée et la décision est rendue quand même, une police absente produit une réponse au lieu d'un refus explicite. C'est exactement ce qu'un jury remarque en soutenance quand il demande de supprimer un fichier.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/comparaison-naif.png}
+\caption{Décisions correctes: chaîne complète contre chaîne naïve, sur les trois jeux.}
+\end{figure}
+
+\section*{14. Cas économique}
+\addcontentsline{toc}{section}{14. Cas économique}
+
+Les chiffres ci-dessous portent sur le portefeuille construit de 100 dossiers (80 dossiers propres, 20 dossiers à problème). La composition est une hypothèse, la répartition réelle d'un portefeuille AXA ne nous est pas connue; les taux, les montants et les décisions, eux, sont mesures sur ces dossiers.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.371\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}}
+\toprule
+\textbf{poste} & \textbf{chaîne complète} & \textbf{chaîne naïve} \\
+\midrule
+dossiers acceptés automatiquement & 80 & 100 \\
+dossiers en revue humaine & 20 & 0 \\
+décisions correctes & 100 \% & 80 \% \\
+citations vérifiables & 100 \% & 0 \% \\
+acceptations automatiques à tort & 0 & 20 \\
+montants payés à tort & 0 EUR & 120\,660 EUR \\
+coût de revue (hypothèse 25 EUR par dossier) & 500 EUR & 0 EUR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le coût de revue s'appuie sur une hypothèse, le coût d'un dossier traité par un gestionnaire. Nous ne connaissons pas le coût réel chez AXA, donc nous donnons la sensibilité plutôt qu'une valeur unique.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.291\linewidth}>{\raggedright\arraybackslash}p{0.318\linewidth}>{\raggedright\arraybackslash}p{0.291\linewidth}}
+\toprule
+\textbf{hypothèse de coût par revue} & \textbf{coût de revue pour 100 dossiers} & \textbf{montants payés à tort (naïve)} \\
+\midrule
+25 EUR & 500 EUR & 120\,660 EUR \\
+50 EUR & 1000 EUR & 120\,660 EUR \\
+100 EUR & 2000 EUR & 120\,660 EUR \\
+250 EUR & 5000 EUR & 120\,660 EUR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Même à 250 EUR par revue, le coût de la revue reste 24 fois inférieur aux montants que la chaîne naïve paie à tort sur le même portefeuille. Le coût de calcul est négligeable: 1,45 ms par dossier, soit moins de deux secondes de processeur pour 1 000 dossiers, sans appel à un service externe.
+
+\needspace{27\baselineskip}
+\subsection*{14.1 Ce qui est mesure, ce qui est supposé}
+\addcontentsline{toc}{subsection}{14.1 Ce qui est mesure, ce qui est supposé}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.307\linewidth}>{\raggedright\arraybackslash}p{0.328\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}}
+\toprule
+\textbf{chiffre} & \textbf{valeur} & \textbf{nature} \\
+\midrule
+décisions et routages & 100 \% sur 100 dossiers construits & mesure \\
+taux de revue humaine & 20 \% & mesure sur une composition hypothétique \\
+montants payés à tort & 120\,660 EUR & mesure, même composition \\
+citations invalides & 0/\allowbreak{}775 & mesure \\
+latence & 1,45 ms par dossier & mesure \\
+coût de calcul & négligeable & déduit de la latence \\
+coût d'une revue humaine & 25 EUR & hypothèse, fourchette 25 à 250 EUR \\
+part d'anomalies dans le portefeuille & 20 \% & hypothèse de composition \\
+montants moyens des sinistres & 900 à 4\,600 EUR par dossier & données synthétiques, pas les montants d'AXA \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{15. Temps de traitement, coût et limites}
+\addcontentsline{toc}{section}{15. Temps de traitement, coût et limites}
+
+\begin{itemize}
+\item Temps: 1,45 ms par dossier en moyenne, 1,06 ms au 95e centile, sur un seul cœur. Le coût dominant est l'analyse d'image (0,69 ms).
+
+\item Coût: nul en exécution locale. Le prototype n'appelle aucun service payant et ne consommé aucun jeton. Une variante avec un modèle de langage coûterait le prix des jetons par dossier, nous ne l'avons pas chiffrée faute de contrat tarifaire de référence.
+
+\item Limites: pas de détecteur de dommages entraîné; pas de modalité audio; seuils de montant choisis à la main sur quatre dossiers; contrat synthétique de cinq clauses; pas de persistance ni de gestion multi-utilisateurs; le refus pour exclusion n'est pas note sur la fraude.
+
+\item Risques: un devis dans un format inattendu fait échouer l'extraction et envoie le dossier en revue, ce qui est sans danger mais coûteux; une image sans marquage couleur est lue comme sans dommage; les seuils de fraude sont sensibles à la qualité des pièces.
+
+\end{itemize}
+\section*{16. Difficultés rencontrées et pistes d'amélioration}
+\addcontentsline{toc}{section}{16. Difficultés rencontrées et pistes d'amélioration}
+
+La difficulté principale n'a pas été l'analyse d'image mais la traçabilité. Il est facile d'écrire une chaîne qui produit une jolie décision; il est plus long de garantir que chaque phrase de cette décision s'appuie sur un identifiant existant, et que la décision est rejetée quand ce n'est pas le cas. Le contrôle de soutien, qui vérifie qu'une acceptation cite encore le devis et l'image après retrait d'une citation invalide, vient de la.
+
+Deuxième difficulté: les données. Les quatre dossiers officiels sont trop peu nombreux pour régler des seuils, et leurs étiquettes sont visibles. Nous avons préféré écrire un générateur de dossiers et des étiquettes explicites, en assumant la circularité, plutôt que d'annoncer des scores élevés sans dire d'ou ils viennent.
+
+Troisième difficulté: le périmètre du score de fraude. Noter tous les dossiers, y compris les refus, produisait des scores élevés sur des dossiers sans enjeu financier. Nous avons restreint le score au périmètre indemnisation, au prix du faux négatif décrit en 10.3.
+
+Pistes, par ordre de valeur: entraîner et intégrer un détecteur de dommages sur VehiDE derrière l'interface existante; router en revue les refus portant des anomalies; ajouter la modalité audio avec recoupement de la déclaration; remplacer les seuils écrits à la main par une calibration sur un jeu annoté; conserver l'historique des dossiers pour une détection de doublons plus large que la signature actuelle.
+
+\section*{17. Conclusion}
+\addcontentsline{toc}{section}{17. Conclusion}
+
+Le prototype couvre la chaîne demandée, de la réception du dossier à la lettre, avec trois modalités, un contrat interrogé et cité, un score de fraude décomposable, un arbitre aveugle aux pièces brutes et des états d'erreur explicites. Il tourne sans service externe, en moins de deux millisecondes par dossier, et se reproduit à l'identique.
+
+Sa faiblesse est celle de tout système à base de règles sur un domaine ou les cas réels sont varies: il fait ce qui est écrit, et rien de plus. C'est aussi ce qui le rend vérifiable, ce que nous cherchions.
+
+\clearpage
+\section*{Annexe A. Exemple de décision produite}
+\addcontentsline{toc}{section}{Annexe A. Exemple de décision produite}
+
+\begin{lstlisting}
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-terms",
+    "ev-form-incident-date",
+    "ev-form-declared-amount",
+    "ev-doc-1-amount",
+    "ev-image-1-lateral",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9817,
+  "needs_human_review": false,
+  "explanation": "Collision couverte par la garantie collision_damage. Le montant eligible est
+    le devis de 1850 EUR moins la franchise de 300 EUR, soit 1550 EUR.",
+  "flags": [],
+  "rejected_citations": []
+}
+\end{lstlisting}
+
+\section*{Annexe B. Commandes}
+\addcontentsline{toc}{section}{Annexe B. Commandes}
+
+\begin{lstlisting}
+python3 -m vericlaim.cli run-all --out results/official
+python3 -m vericlaim.cli run --claim CLM-SYN-003 --letter
+python3 -m vericlaim.cli run-folder data/sample-claim
+python3 -m vericlaim.cli review --out results/official
+python3 -m vericlaim.cli serve --port 8000
+python3 scripts/generate_cases.py
+python3 scripts/evaluate.py
+python3 -m unittest discover -s tests -v
+\end{lstlisting}
+
+\section*{Annexe C. Livrables}
+\addcontentsline{toc}{section}{Annexe C. Livrables}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.371\linewidth}>{\raggedright\arraybackslash}p{0.529\linewidth}}
+\toprule
+\textbf{livrable} & \textbf{emplacement} \\
+\midrule
+code du prototype & vericlaim/\allowbreak{} \\
+tests automatisés (23) & tests/\allowbreak{}test\_\allowbreak{}pipeline.\allowbreak{}py \\
+résultats des dossiers officiels & results/\allowbreak{}official/\allowbreak{} \\
+métriques, comparaison, tableau de bord & results/\allowbreak{}metrics.\allowbreak{}json, results/\allowbreak{}comparison.\allowbreak{}md, results/\allowbreak{}dashboard.\allowbreak{}html \\
+rapport PDF & docs/\allowbreak{}RAPPORT\_\allowbreak{}HackShield\_\allowbreak{}Super-i.\allowbreak{}pdf \\
+démonstration vidéo (55 s) & docs/\allowbreak{}DEMO\_\allowbreak{}vericlaim.\allowbreak{}mp4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Annexe D. Arborescence livrée}
+\addcontentsline{toc}{section}{Annexe D. Arborescence livrée}
+
+\begin{lstlisting}
+vericlaim/        paquet du prototype
+tests/            21 tests automatises
+scripts/          generateur, evaluation, rapport
+contracts/        contrat EvidenceStore (inchange)
+data/             dossiers synthetiques officiels et generes
+results/          sorties, metriques, tableau de bord
+docs/             ce rapport et les figures
+\end{lstlisting}
+
+
+\end{document}

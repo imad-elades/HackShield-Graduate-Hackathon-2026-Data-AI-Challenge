@@ -1,0 +1,234 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "decision": {
+    "claim_id": "CLM-SYN-002",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "ev-form-incident-type",
+      "ev-policy-terms",
+      "C-03"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "explanation": "Piece indispensable absente (le devis de reparation et une image de dommage exploitable). La clause C-03 impose une description et des preuves raisonnables du dommage: le dossier part en revue humaine, sans conclusion sur la fraude.",
+    "flags": [
+      "missing_repair_estimate",
+      "missing_damage_image"
+    ],
+    "rejected_citations": []
+  },
+  "evidence_store": {
+    "claim_id": "CLM-SYN-002",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "Le sinistre est declare le 2026-11-20.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-20",
+          "declared_at": "",
+          "reported_by": "policyholder"
+        },
+        "source_ref": "claim.json#/incident/date"
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "claim": "Le sinistre declare est de type collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision",
+          "type_inferred": false,
+          "description": "Front impact at low speed."
+        },
+        "source_ref": "claim.json#/incident/type"
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "Le montant declare par l'assure est de 4200 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 4200.0
+        },
+        "source_ref": "claim.json#/estimated_amount_eur"
+      },
+      {
+        "evidence_id": "ev-policy-terms",
+        "source_type": "contract",
+        "claim": "La police POL-SYN-AUTO-002 couvre collision_damage, theft, glass du 2026-01-01 au 2026-12-31, franchise 500 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-002",
+          "coverage": [
+            "collision_damage",
+            "theft",
+            "glass"
+          ],
+          "deductible_eur": 500.0,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "product": "auto-premium"
+        },
+        "source_ref": "policies.json#POL-SYN-AUTO-002"
+      },
+      {
+        "evidence_id": "ev-image-1-front",
+        "source_type": "image",
+        "claim": "Image damage-front-bumper.svg: vue front, zone non libellee, gravite none (0.0 % de la surface).",
+        "confidence": 0.9,
+        "attributes": {
+          "width": 1200.0,
+          "height": 700.0,
+          "damaged_area_ratio": 0.0,
+          "severity": "none",
+          "view": "front",
+          "zone": "",
+          "labels": "Vue avant synthetique sans dommage notable Vehicule vu de face avec un pare-chocs intact. DONNEE SYNTHETIQUE - VUE AVANT Pare-chocs avant : aucun dommage notable",
+          "quality": 1.0,
+          "backend": "svg-vector",
+          "damage_regions": 0
+        },
+        "source_ref": "damage-front-bumper.svg#damage-region"
+      },
+      {
+        "evidence_id": "ev-clause-c-01",
+        "source_type": "contract",
+        "claim": "C-01 - Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "bm25_rank": 2,
+          "bm25_score": 4.711,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-01"
+      },
+      {
+        "evidence_id": "ev-clause-c-03",
+        "source_type": "contract",
+        "claim": "C-03 - Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 0.98,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "bm25_rank": 3,
+          "bm25_score": 0.533,
+          "selection": "regle"
+        },
+        "source_ref": "auto-policy-synthetic.md#C-03"
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [],
+      "level": "unknown",
+      "assessed": false,
+      "details": [
+        {
+          "code": "insufficient_evidence",
+          "label": "pieces indispensables absentes: risque de fraude non evaluable",
+          "evidence_ids": []
+        }
+      ]
+    },
+    "consistency": {
+      "status": "ambiguous",
+      "issues": [
+        "Aucun devis de reparation exploitable: le montant du dommage n'est pas etabli.",
+        "Aucune image montrant un dommage exploitable."
+      ],
+      "details": [
+        {
+          "code": "missing_repair_estimate",
+          "severity": "blocking",
+          "label": "Aucun devis de reparation exploitable: le montant du dommage n'est pas etabli.",
+          "evidence_ids": [
+            "ev-form-declared-amount"
+          ]
+        },
+        {
+          "code": "missing_damage_image",
+          "severity": "blocking",
+          "label": "Aucune image montrant un dommage exploitable.",
+          "evidence_ids": [
+            "ev-form-incident-type"
+          ]
+        }
+      ]
+    }
+  },
+  "letter": "VeriClaim Mutual - Service indemnisation (prototype, donnees synthetiques)\n\nDossier: CLM-SYN-002\nPolice: POL-SYN-AUTO-002\nSinistre declare le: 2026-11-20 (collision)\n\nObjet: dossier en cours d'examen\n\nMadame, Monsieur,\n\nVotre dossier est complet sur le plan administratif mais une verification est necessaire avant toute decision.\nMotif: Piece indispensable absente (le devis de reparation et une image de dommage exploitable). La clause C-03 impose une description et des preuves raisonnables du dommage: le dossier part en revue humaine, sans conclusion sur la fraude.\n\nUn gestionnaire vous contactera si une piece complementaire est necessaire.\n\nPieces et references utilisees:\n- ev-form-incident-type: Le sinistre declare est de type collision.\n- ev-policy-terms: La police POL-SYN-AUTO-002 couvre collision_damage, theft, glass du 2026-01-01 au 2026-12-31, franchise 500 EUR.\n- C-03 (clause du contrat)\n\nCe courrier est produit par un prototype de recherche. Les donnees du dossier sont synthetiques et aucune decision reelle d'assurance n'est prise.\n\nService indemnisation VeriClaim",
+  "steps": [
+    {
+      "name": "form",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "document",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "detail": "",
+      "warnings": [
+        "aucune piece documentaire fournie"
+      ]
+    },
+    {
+      "name": "image",
+      "status": "ok",
+      "duration_ms": 0.18,
+      "detail": "",
+      "warnings": [
+        "damage-front-bumper.svg: aucun dommage detecte"
+      ]
+    },
+    {
+      "name": "consistency",
+      "status": "ok",
+      "duration_ms": 0.04,
+      "detail": "statut ambiguous, 2 ecart(s)",
+      "warnings": []
+    },
+    {
+      "name": "contract",
+      "status": "ok",
+      "duration_ms": 0.15,
+      "detail": "",
+      "warnings": []
+    },
+    {
+      "name": "fraud",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "detail": "score 0.00 (unknown)",
+      "warnings": []
+    },
+    {
+      "name": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.12,
+      "detail": "undetermined / human_review",
+      "warnings": []
+    },
+    {
+      "name": "letter",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "detail": "1088 caracteres",
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "schema_errors": [],
+  "duration_ms": 0.54
+}
